@@ -1,0 +1,13 @@
+---
+import {photos,scan} from '../data/company';
+const slides=[{src:photos.hero,alt:'Glazenwasser reinigt ramen aan een bakstenen gevel',label:'Glasbewassing op locatie'},{src:photos.detail,alt:'Medewerker reinigt een glazen oppervlak',label:'Oog voor detail'},{src:photos.work,alt:'Medewerker met gereedschap voor glasbewassing',label:'Vakmanschap'}];
+---
+<section class="hero" id="top">
+<div class="hero-picture"><img src={slides[0].src} alt={slides[0].alt} width="1000" height="667" fetchpriority="high"/><div class="shade"></div></div>
+<div class="wrap hero-inner"><p class="eyebrow"><span class="line"></span> AMSTERDAMS VAKMANSCHAP · SINDS 1942</p><h1>Goed werk.<br/><em>Goed gevoel.</em></h1><p class="lead">Schoonmaak, specialistische reiniging en onderhoud. Eén partner voor uw werkomgeving.</p><div class="actions"><a class="btn red" href={scan}>Start de gratis pre-scan <span>↗</span></a><a class="btn ghost" href="#diensten">Ontdek onze expertise <span>↓</span></a></div><div class="hero-controls" hidden aria-label="Kies bedrijfsfoto">{slides.map((s,i)=><button type="button" data-src={s.src} data-alt={s.alt} data-label={s.label} aria-label={'Foto '+(i+1)+': '+s.label} aria-pressed={i===0}>{String(i+1).padStart(2,'0')}</button>)}<span class="photo-label" aria-live="polite">{slides[0].label}</span></div><div class="hero-meta"><span>01 — INTRODUCTIE</span><span>SCROLL OM TE ONTDEKKEN ↓</span></div></div>
+</section>
+<script>
+const controls=document.querySelector<HTMLElement>('.hero-controls');
+const image=document.querySelector<HTMLImageElement>('.hero-picture img');
+if(controls&&image){controls.hidden=false;let request=0;controls.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{const src=b.dataset.src;if(!src)return;const id=++request;const preload=new Image();preload.onload=()=>{if(id!==request)return;image.src=src;image.alt=b.dataset.alt||'';image.width=preload.naturalWidth;image.height=preload.naturalHeight;controls.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));const label=controls.querySelector('.photo-label');if(label)label.textContent=b.dataset.label||'';if(!matchMedia('(prefers-reduced-motion: reduce)').matches)image.animate([{opacity:.25},{opacity:1}],{duration:420});};preload.onerror=()=>{if(id===request){const label=controls.querySelector('.photo-label');if(label)label.textContent='Foto niet beschikbaar.';}};preload.src=src;}))}
+</script>
