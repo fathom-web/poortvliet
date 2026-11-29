@@ -50,3 +50,6 @@ body,.site-header{background:var(--paper)}
   .cover-figure figcaption>span{letter-spacing:.025em}
   .building svg{width:100%}
 }
+.site-header .brand{border:0;padding:0;gap:9px}
+.brand img{width:44px;height:44px;flex:none}
+@media(max-width:650px){.brand img{width:34px;height:34px}}

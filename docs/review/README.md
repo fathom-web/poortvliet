@@ -6,4 +6,4 @@ De eerste uitwerking geeft het vak de openingskop. Een brede foto toont de relat
 
 De fotoreeks start op verzoek en ondersteunt vegen. Het bestaande gedeelde header-element, de paginaovergang en de scrollgestuurde beeldverschuiving gebruiken browserfuncties. De bestaande reduced-motion-ondersteuning blijft actief.
 
-De officiële site verwijst naar [een Poortvliet-logobestand](https://jpoortvliet.nl/wp-content/uploads/2026/06/3D_Poortvliet_Logo_112x112.png). Toestemming voor opname in de openbare repository moet de eigenaar bevestigen. De header gebruikt de bestaande tekstuele bedrijfsnaam. Foto’s laden via de bestaande officiële bronadressen. Beschikbaarheid en publicatierechten blijven afhankelijk van de eigenaar.
+De opdrachtgever heeft gebruik van materiaal van de officiële site bevestigd. De navigatie en het favicon gebruiken het [originele beeldmerk](https://jpoortvliet.nl/wp-content/uploads/2026/06/3D_Poortvliet_Logo_112x112.png), lokaal opgeslagen op de oorspronkelijke resolutie van 112 × 112 pixels. De foto’s laden via de bestaande officiële bronadressen.
