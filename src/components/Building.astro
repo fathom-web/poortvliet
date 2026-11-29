@@ -1,21 +1,20 @@
 ---
 import {base} from '../data/details';
-const floors = [
-  {title:'Glasbewassing',slug:'glasbewassing'},
-  {title:'Schoonmaak',slug:'schoonmaak'},
-  {title:'Vloeronderhoud',slug:'vloeronderhoud'}
+const parts = [
+  {name:'Glasbewassing', slug:'glasbewassing', x:55, y:66, line:34},
+  {name:'Schoonmaak', slug:'schoonmaak', x:103, y:127, line:105},
+  {name:'Vloeronderhoud', slug:'vloeronderhoud', x:159, y:157, line:176}
 ];
 ---
-<div class="building">
-  <div><p class="kicker">Gebouwdoorsnede</p><h3>Onderhoud per verdieping</h3><p>Kies een laag in de tekening om de dienst te bekijken.</p></div>
-  <svg viewBox="0 0 400 222" role="group" aria-label="Diensten in een schematische gebouwdoorsnede">
-    <path d="M12 42 82 10 238 10 168 42Z" fill="#d4d2bf" stroke="currentColor"/>
-    {floors.map((floor,i)=><a href={base+'diensten/'+floor.slug+'/'} aria-label={floor.title} transform={'translate(0 '+(i*53)+')'}>
-      <rect x="10" y="42" width="385" height="53" fill="transparent"/>
-      <path class="floor-face" d="M12 42H168V95H12Z M168 42 238 10V63L168 95Z"/>
-      <path d="M22 52H156V82H22Z M64 52V82 M108 52V82 M181 45 225 25V53L181 73Z" fill="none" stroke="currentColor"/>
-      <path d="M206 53H252" stroke="currentColor" pointer-events="none"/><circle cx="206" cy="53" r="3" fill="currentColor"/>
-      <text x="262" y="58">{floor.title}</text>
-    </a>)}
-  </svg>
-</div>
+<svg class="work-section" viewBox="0 0 380 210" role="group" aria-label="Diensten aan het raam, in het interieur en op de vloer">
+  <g fill="none" stroke="currentColor" stroke-width="2">
+    <path d="M16 159H194V23H16Z M10 19H200 M10 165H200 M31 35H80V103H31Z M55 35V103 M31 70H80 M27 106H84"/>
+    <path d="M89 123H148V128H89Z M94 128V156 M143 128V156 M157 109V138H174V156 M157 138V156 M59 159L68 164 M80 159L89 164 M101 159L110 164"/>
+  </g>
+  {parts.map(part=><a href={base+'diensten/'+part.slug+'/'} aria-label={part.name}>
+    <path d={'M'+part.x+' '+part.y+' L206 '+part.line+' H223'} fill="none" stroke="currentColor"/>
+    <circle cx={part.x} cy={part.y} r="5"/>
+    <rect x="223" y={part.line-23} width="157" height="48" fill="transparent"/>
+    <text x="230" y={part.line+5}>{part.name}</text>
+  </a>)}
+</svg>
