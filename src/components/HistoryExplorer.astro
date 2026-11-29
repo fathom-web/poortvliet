@@ -1,0 +1,7 @@
+---
+const {sections}=Astro.props;
+---
+<section data-history class="history-explorer"><div class="history-controls" data-history-controls hidden><p class="eyebrow accent">KIES EEN JAAR</p><div class="history-years">{sections.map((s:string[],i:number)=><button type="button" data-era={i} aria-pressed={i===0}>{s[0].split(' — ')[0]}</button>)}</div></div>{sections.map((s:string[],i:number)=><article class="info-block history-panel" data-history-panel={i}><h2>{s[0]}</h2><p>{s[1]}</p></article>)}</section>
+<script>
+const root=document.querySelector<HTMLElement>('[data-history]');if(root){const buttons=[...root.querySelectorAll<HTMLButtonElement>('[data-era]')],panels=[...root.querySelectorAll<HTMLElement>('[data-history-panel]')];function select(i:number){buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));panels.forEach((p,j)=>p.hidden=i!==j);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)panels[i]?.animate([{opacity:.3,transform:'translateY(8px)'},{opacity:1,transform:'translateY(0)'}],{duration:280});}buttons.forEach((b,i)=>b.addEventListener('click',()=>select(i)));root.querySelector<HTMLElement>('[data-history-controls]')!.hidden=false;select(0);}
+</script>
