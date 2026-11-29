@@ -1,0 +1,9 @@
+---
+import {base} from '../data/details';
+const images=[
+{src:'https://jpoortvliet.nl/wp-content/uploads/2026/06/periodiek-vloeronderhoud-gangvloer-wasemulsie-j-poortvliet.jpg',alt:'Onderhouden oranje gangvloer in een kantoor',w:750,h:1000,label:'Vloeronderhoud',url:base+'diensten/vloeronderhoud/'},
+{src:'https://jpoortvliet.nl/wp-content/uploads/2019/07/JPoortvliet-schoonmaak-auto-Amsterdam-gracht.jpeg',alt:'Bedrijfswagen van Poortvliet aan een Amsterdamse gracht',w:1000,h:750,label:'Amsterdamse roots',url:base+'over-ons/'},
+{src:'https://jpoortvliet.nl/wp-content/uploads/2026/06/specialistische-reiniging-liftschacht-amsterdam-zuidoost-j-poortvliet.jpg',alt:'Medewerker voert specialistische liftschachtreiniging uit',w:562,h:1000,label:'Specialistische reiniging',url:base+'schoonmaakbedrijf-amsterdam-zuidoost/'},
+];
+---
+<section class="wrap section work-gallery" id="vakmanschap"><p class="eyebrow accent">VAKMANSCHAP IN BEELD</p><div class="heading"><h2>Het werk.<br/><em>Van dichtbij.</em></h2><p>Een blik op de werkzaamheden en de Amsterdamse oorsprong van Poortvliet, met beeldmateriaal van de bestaande website.</p></div><div class="editorial-grid">{images.map((p,i)=><a class="editorial-card reveal" href={p.url}><img src={p.src} alt={p.alt} width={p.w} height={p.h} loading="lazy" decoding="async"/><div><span>0{i+1} / IN BEELD</span><strong>{p.label}</strong><span aria-hidden="true">↗</span></div></a>)}</div></section>
