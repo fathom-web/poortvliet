@@ -1,10 +1,11 @@
 export const origin = 'https://jpoortvliet.nl';
 export const media = origin + '/wp-content/uploads/2017/01/';
+const work = import.meta.env.BASE_URL.replace(/\/$/, '') + '/werk/';
 export const photos = {
- hero: media+'Poortvliet_Schoonmaak_Glazenwasser.jpg',
- team: media+'Poortvliet_Schoonmaak_Glazenwasser_betrouwbaar_V2.jpg',
- detail: media+'Poortvliet_Schoonmaak_Glazenwasser_oog_voor_detail_V2-1.jpg',
- work: media+'Poortvliet_Schoonmaak_Glazenwasser_ervaring_vriendelijk_snel_V2.jpg',
+ hero: work + 'hero.webp',
+ team: work + 'team.webp',
+ detail: work + 'detail.webp',
+ work: work + 'work.webp',
 };
 export const scan = origin+'/gratis-pre-scan-schoonmaak-procesmanagement-amsterdam/';
 export const services = [

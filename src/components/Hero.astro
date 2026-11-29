@@ -1,18 +1,17 @@
 ---
 import {photos} from '../data/company';
-import {base} from '../data/details';
 const slides=[{src:photos.hero,alt:'Glazenwasser reinigt ramen aan een bakstenen gevel',label:'Glasbewassing op locatie'},{src:photos.detail,alt:'Medewerker reinigt een glazen oppervlak',label:'Oog voor detail'},{src:photos.work,alt:'Medewerker met gereedschap voor glasbewassing',label:'Vakmanschap'}];
 ---
-<section class="work-cover wrap" id="top">
+<section class="work-cover" id="top" aria-labelledby="cover-title">
   <div class="cover-heading">
-    <div><p class="kicker">Amsterdam & omgeving · Sinds 1942</p>
-    <h1>Schoonmaak <i>&</i><br/>glasbewassing.</h1></div>
-    <div class="cover-note"><p>J. Poortvliet BV onderhoudt kantoren, gevels en technische ruimten vanuit Amsterdam.</p>
-    <a class="editorial-link" href="#diensten">Bekijk onze diensten <span class="arrow-icon" aria-hidden="true"></span></a></div>
+    <p class="imprint">J. Poortvliet BV <span>Amsterdam</span></p>
+    <h1 id="cover-title">Glas <i>&amp;</i><br/>gebouw<span>.</span></h1>
+    <div class="cover-note"><p>Schoonmaak, glasbewassing en onderhoud. Vanuit Amsterdam, sinds 1942.</p>
+    <a class="editorial-link" href="#diensten">Onze diensten <span class="arrow-icon" aria-hidden="true"></span></a></div>
   </div>
   <figure class="cover-figure">
     <div class="hero-picture"><img src={slides[0].src} alt={slides[0].alt} width="1200" height="800" fetchpriority="high"/></div>
-    <figcaption><span>Poortvliet op locatie</span><div class="hero-controls" hidden aria-label="Kies bedrijfsfoto">{slides.map((s,i)=><button type="button" class="photo-dot" data-src={s.src} data-alt={s.alt} data-label={s.label} aria-label={'Foto '+(i+1)+': '+s.label} aria-pressed={i===0}><span aria-hidden="true"></span></button>)}<button type="button" class="hero-play" data-play aria-label="Fotowisseling starten">Afspelen</button><span class="photo-label" aria-live="polite">{slides[0].label}</span></div></figcaption>
+    <figcaption><span>Werk op locatie</span><div class="hero-controls" hidden aria-label="Kies bedrijfsfoto">{slides.map((s,i)=><button type="button" class="photo-dot" data-src={s.src} data-alt={s.alt} data-label={s.label} aria-label={'Foto '+(i+1)+': '+s.label} aria-pressed={i===0}><span aria-hidden="true"></span></button>)}<button type="button" class="hero-play" data-play aria-label="Fotowisseling starten">Afspelen</button><span class="photo-label" aria-live="polite">{slides[0].label}</span></div></figcaption>
   </figure>
 </section>
 <script>
