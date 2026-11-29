@@ -1,0 +1,24 @@
+/* 3.2 — coordinated motion, no client router and no artificial loading delay. */
+@media(prefers-reduced-motion:no-preference){
+  @view-transition { navigation:auto; }
+  .site-header{view-transition-name:poortvliet-header}
+  ::view-transition-group(root){animation-duration:620ms;animation-timing-function:cubic-bezier(.22,.61,.36,1)}
+  ::view-transition-old(root){animation:page-depart 620ms cubic-bezier(.22,.61,.36,1) both;mix-blend-mode:normal}
+  ::view-transition-new(root){animation:page-arrive 620ms cubic-bezier(.22,.61,.36,1) both;mix-blend-mode:normal}
+  ::view-transition-group(poortvliet-header){animation-duration:620ms;z-index:5}
+  ::view-transition-old(poortvliet-header){animation:none;opacity:0}
+  ::view-transition-new(poortvliet-header){animation:none}
+  .hero-picture{touch-action:pan-y pinch-zoom}
+  .btn,.editorial-link,.consult-actions a,.expertise-copy li a{transition:background-color .2s ease,color .2s ease, border-color .2s ease}
+  .mega[open] .mega-panel{animation:menu-arrive 260ms cubic-bezier(.22,.61,.36,1) both}
+  @media(max-width:800px){.js .site-header nav.open{animation:menu-arrive 280ms cubic-bezier(.22,.61,.36,1) both}}
+}
+@keyframes page-depart{from{transform:translateX(0);opacity:1}to{transform:translateX(-3%);opacity:.84}}
+@keyframes page-arrive{from{clip-path:inset(0 0 0 100%);transform:translateX(2%)}to{clip-path:inset(0);transform:translateX(0)}}
+@keyframes menu-arrive{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){
+  @view-transition {navigation:none}
+  ::view-transition-group(*){animation-duration:0s!important}
+  ::view-transition-old(*),::view-transition-new(*){animation:none!important}
+  .hero-picture{touch-action:pan-y pinch-zoom}
+}

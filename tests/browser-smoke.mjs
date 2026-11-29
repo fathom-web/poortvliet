@@ -80,6 +80,22 @@ try{
   await context.close();
   console.log('PASS: '+width+'px — '+all.length+' routes and interaction checks');
  }
+ // Verify native cross-document navigation with animations enabled.
+ const motion=await browser.newContext({viewport:{width:390,height:844},reducedMotion:'no-preference'});
+ await motion.route('**/*',route=>route.request().url().startsWith('http://127.0.0.1:4321/')?route.continue():route.abort());
+ await motion.addInitScript(()=>{window.addEventListener('pagereveal',event=>{document.documentElement.dataset.transitionSeen=String(Boolean(event.viewTransition));});});
+ const moving=await motion.newPage();
+ await moving.goto(base);
+ await moving.locator('.section-rule a').first().click();
+ await moving.waitForURL(base+'diensten/');
+ await moving.locator('#service-query').waitFor({state:'visible'});
+ if(await moving.evaluate(()=>'onpagereveal' in window)){
+   await moving.waitForFunction(()=>document.documentElement.dataset.transitionSeen==='true',{},{timeout:10000});
+ }
+ await moving.goBack();await moving.waitForURL(base);
+ assert.equal(await moving.locator('.expertise-block').count(),4,'Back navigation restores homepage');
+ await motion.close();
+ console.log('PASS: native page navigation and transition activation');
  const noJs=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:900}});
  await noJs.route('**/*',route=>route.request().url().startsWith('http://127.0.0.1:4321/')?route.continue():route.abort());
  const page=await noJs.newPage();
