@@ -24,3 +24,9 @@ Vier bestaande foto's onder https://jpoortvliet.nl/wp-content/uploads/2017/01/ z
 - De officiële pre-scan bevat een eigen score; de demo berekent geen vervangende score.
 - De nieuwe contact-/offertepagina's sturen niets in; gebruik de officiële formulieren.
 - Voor/na-fotoparen zijn niet bevestigd.
+
+## Grand Finale update
+- https://jpoortvliet.nl/kantoorschoonmaak-amsterdam/ → /kantoorschoonmaak-amsterdam/
+- https://jpoortvliet.nl/schoonmaakbedrijf-amsterdam-zuidoost/ → /schoonmaakbedrijf-amsterdam-zuidoost/
+- https://jpoortvliet.nl/?page_id=6050 and https://jpoortvliet.nl/vve-schoonmaak-amsterdam/ returned 404 during source verification; review with owner.
+- Three verified original photos used in the gallery, still linked externally. See src/components/WorkGallery.astro.
