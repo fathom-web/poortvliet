@@ -6,9 +6,9 @@ const {sections} = Astro.props;
     <p class="eyebrow accent">Kies een jaar</p>
     <div class="history-years">{sections.map(([title]:string[],i:number)=><button type="button" data-era={i} aria-controls={'jaar-'+i} aria-pressed={i===0}>{title.split(' — ')[0]}</button>)}</div>
   </div>
-  {sections.map(([title,description]:string[],i:number)=><article class="chronicle" id={'jaar-'+i} data-history-panel={i}>
+  {sections.map(([title,...paragraphs]:string[],i:number)=><article class="chronicle" id={'jaar-'+i} data-history-panel={i}>
     <h2><span>{title.split(' — ')[0]}</span> {title.split(' — ')[1]}</h2>
-    <p>{description}</p>
+    {paragraphs.map(paragraph=><p>{paragraph}</p>)}
   </article>)}
 </section>
 <style>
