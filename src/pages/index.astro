@@ -1,0 +1,49 @@
+---
+const services = [
+ {n:'01',title:'Schoonmaak',desc:'Dagelijkse en periodieke zorg voor uw werkomgeving.',icon:'✦'},
+ {n:'02',title:'Glasbewassing',desc:'Een verzorgde uitstraling, van entree tot gevel.',icon:'◇'},
+ {n:'03',title:'Vloeronderhoud',desc:'Onderhoud afgestemd op het materiaal en gebruik.',icon:'▱'},
+ {n:'04',title:'Specialistische reiniging',desc:'Precisiewerk in cleanrooms en datacenters.',icon:'◎'},
+ {n:'05',title:'Ventilatiereiniging',desc:'Aandacht voor installaties en luchtkanalen.',icon:'≋'},
+ {n:'06',title:'Gevel & oplevering',desc:'Van buitenonderhoud tot de laatste schoonmaak na de bouw.',icon:'▤'}
+];
+---
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex,nofollow" />
+<meta name="description" content="Ontwerpconcept voor J. Poortvliet BV, schoonmaak en specialistisch onderhoud." />
+<title>J. Poortvliet — Websiteconcept</title>
+</head>
+<body>
+<a class="skip" href="#main">Direct naar inhoud</a>
+<header><div class="wrap nav"><a class="brand" href="#top" aria-label="Poortvliet, naar boven">J. POORTVLIET<span>VAKMANSCHAP SINDS 1942</span></a><nav aria-label="Hoofdnavigatie"><a href="#diensten">Expertise</a><a href="#over">Over ons</a><a class="nav-cta" href="#contact">Contact ↗</a></nav></div></header>
+<main id="main">
+<section class="hero" id="top">
+<div class="architecture" aria-hidden="true"><div class="tower t1"></div><div class="tower t2"></div><div class="tower t3"></div><div class="shine"></div></div>
+<div class="wrap hero-inner"><p class="eyebrow"><span class="dot"></span> AMSTERDAM · SINDS 1942</p><h1>Vakmanschap.<br/><em>Tot in detail.</em></h1><p class="intro">Van dagelijkse schoonmaak tot specialistische reiniging. Een professionele partner voor uw gebouw en werkomgeving.</p><div class="actions"><a class="button" href="#diensten">Ontdek onze expertise <span>↘</span></a><a class="secondary" href="#contact">Neem contact op ↗</a></div><p class="concept">Ontwerpconcept · geen officiële website</p></div>
+<div class="hero-foot wrap"><span>01 — INTRODUCTIE</span><span>SCROLL OM TE ONTDEKKEN ↓</span></div>
+</section>
+<section class="strip"><div class="wrap strip-inner"><strong>1942</strong><span>Een lange historie.<br/>Een blik op de toekomst.</span><span class="strip-right">Schoonmaak · Onderhoud · Specialisme</span></div></section>
+<section class="wrap section" id="diensten"><p class="eyebrow">01 / EXPERTISE</p><div class="section-head"><h2>Meer dan<br/>schoonmaak.</h2><p>Van representatieve kantoren tot gecontroleerde technische omgevingen. Ontdek de verschillende disciplines.</p></div><div class="service-grid">{services.map(s=><article class="service"><div class="service-top"><span>{s.n}</span><span aria-hidden="true" class="symbol">{s.icon}</span></div><h3>{s.title}</h3><p>{s.desc}</p></article>)}</div></section>
+<section id="over" class="about"><div class="wrap about-grid"><div class="year" aria-hidden="true">1942<span>— heden</span></div><div><p class="eyebrow">02 / ONS VERHAAL</p><h2>Vertrouwen bouw je op.</h2><p>J. Poortvliet is een Amsterdams schoonmaak- en glazenwassersbedrijf met een historie die teruggaat tot 1942. Vakmanschap en persoonlijke samenwerking vormen de basis.</p><a class="secondary" href="https://jpoortvliet.nl/">Bekijk de huidige bedrijfswebsite ↗</a></div></div></section>
+<section class="wrap section contact" id="contact"><p class="eyebrow">03 / IN GESPREK</p><h2>Wat kunnen we<br/>voor u betekenen?</h2><p>Bekijk de officiële website voor contactgegevens en informatie over de gratis pre-scan.</p><a class="button" href="https://jpoortvliet.nl/">Naar de huidige website ↗</a></section>
+</main><footer><div class="wrap footer"><span>J. Poortvliet · ontwerpconcept</span><a href="#top">Terug naar boven ↑</a></div></footer>
+<script>
+if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+ const cards = document.querySelectorAll('.service');
+ const observer = new IntersectionObserver(entries => {
+  for (const entry of entries) if (entry.isIntersecting) {
+   entry.target.animate([{transform:'translateY(18px)',opacity:.5},{transform:'translateY(0)',opacity:1}],{duration:500,easing:'cubic-bezier(.2,.7,.2,1)'});
+   observer.unobserve(entry.target);
+  }
+ },{threshold:.18});
+ cards.forEach(card=>observer.observe(card));
+}
+</script>
+</body></html>
+<style is:global>
+:root{font-family:Arial,Helvetica,sans-serif;color:#142a35;background:#f5f6f2;--ink:#102833;--accent:#bbf6dc;--muted:#55666b;scroll-behavior:smooth}*{box-sizing:border-box}body{margin:0}a{color:inherit;text-decoration:none}a:focus-visible{outline:3px solid #419f82;outline-offset:5px}.skip{position:absolute;left:1rem;top:-100px;z-index:10;background:white;padding:1rem}.skip:focus{top:1rem}.wrap{width:min(1200px,calc(100% - 64px));margin:auto}header{background:#102833;color:white;position:sticky;top:0;z-index:4;border-bottom:1px solid #ffffff20}.nav{display:flex;align-items:center;justify-content:space-between;min-height:84px;gap:24px}.brand{font-weight:900;letter-spacing:.04em;font-size:1.35rem}.brand span{display:block;font-size:.57rem;letter-spacing:.16em;margin-top:5px;color:#bbf6dc}nav{display:flex;align-items:center;gap:28px;font-size:.9rem}.nav-cta{border:1px solid #ffffff65;padding:12px 17px;border-radius:4px}.hero{position:relative;overflow:hidden;background:#102833;color:white;min-height:650px;display:flex;flex-direction:column;justify-content:center}.hero-inner{position:relative;z-index:2;padding:88px 0 110px}.eyebrow{font-size:.72rem;font-weight:bold;letter-spacing:.19em;margin:0 0 24px}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#bbf6dc;margin-right:8px}.hero h1{font-size:clamp(3.2rem,8vw,7.8rem);line-height:.96;letter-spacing:-.07em;margin:0 0 28px}.hero h1 em{font-weight:400;font-style:normal;color:var(--accent)}.intro{max-width:510px;color:#dce7e7;font-size:1.15rem;line-height:1.7}.actions{display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin-top:32px}.button{background:var(--accent);color:var(--ink);display:inline-flex;align-items:center;gap:22px;padding:17px 23px;font-weight:bold;border-radius:4px;transition:transform .2s,background .2s}.button:hover{transform:translateY(-3px);background:#d7ffec}.secondary{display:inline-block;border-bottom:1px solid currentColor;padding-bottom:5px}.concept{font-size:.75rem;color:#c0cccd;margin-top:28px}.architecture{position:absolute;inset:0;overflow:hidden;pointer-events:none;background:radial-gradient(ellipse at 85% 40%,#4b7f85 0%,transparent 55%)}.tower{position:absolute;bottom:-15%;width:30%;height:115%;background:repeating-linear-gradient(90deg,transparent 0 24px,#8cbfc129 24px 26px),repeating-linear-gradient(0deg,#234b55 0 40px,#81acb352 40px 42px);border:1px solid #9ed5d45c;transform:skewY(-13deg);box-shadow:0 0 50px #061d2b88}.t1{right:-2%;height:110%;animation:drift 12s ease-in-out infinite alternate}.t2{right:25%;height:80%;opacity:.8;animation:drift 16s ease-in-out infinite alternate-reverse}.t3{right:48%;height:50%;opacity:.3}.shine{position:absolute;inset:0;background:linear-gradient(90deg,#102833 13%,#102833e8 34%,#10283333 85%)}@keyframes drift{to{transform:translateY(-20px) skewY(-13deg)}}.hero-foot{position:relative;z-index:2;display:flex;justify-content:space-between;padding:18px 0;border-top:1px solid #ffffff30;color:#d0dddd;font-size:.65rem;letter-spacing:.12em}.strip{background:var(--accent)}.strip-inner{display:flex;align-items:center;gap:25px;padding:25px 0}.strip strong{font-size:3rem;letter-spacing:-.06em}.strip span{font-size:.85rem;line-height:1.45}.strip-right{margin-left:auto}.section{padding:105px 0;scroll-margin-top:85px}.section-head{display:grid;grid-template-columns:1.5fr 1fr;align-items:end;gap:24px;margin-bottom:38px}h2{font-size:clamp(2.5rem,5vw,5rem);line-height:.99;letter-spacing:-.055em;margin:0 0 16px}.section-head p,.about p,.contact p{line-height:1.65;color:var(--muted);max-width:460px}.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.service{border:1px solid #d5ddda;min-height:240px;padding:25px;background:white;transition:background .25s,transform .25s,border .25s}.service:hover{transform:translateY(-4px);border-color:#638d83;background:#edf8f2}.service-top{display:flex;justify-content:space-between;color:#536b69;font-size:.78rem;align-items:start}.symbol{font-size:3rem;color:#37685d;line-height:1}.service h3{margin:45px 0 10px;font-size:1.35rem}.service p{color:var(--muted);line-height:1.5;margin:0}.about{background:#102833;color:white;padding:90px 0;scroll-margin-top:85px}.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}.about p{color:#d1e1e1}.year{font-size:clamp(4rem,13vw,10rem);letter-spacing:-.09em;color:var(--accent);font-weight:bold;line-height:1}.year span{display:block;font-size:1rem;letter-spacing:.15em;margin-top:12px}.contact .button{margin-top:16px}footer{background:#102833;color:white}.footer{display:flex;justify-content:space-between;padding:28px 0;font-size:.8rem;gap:20px}@media(max-width:720px){.wrap{width:calc(100% - 36px)}.nav{min-height:78px;flex-wrap:wrap;padding:14px 0;gap:12px}.brand{font-size:1.1rem}nav{gap:15px;font-size:.8rem}.nav-cta{padding:7px}.hero{min-height:590px}.hero-inner{padding:70px 0}.hero-foot{font-size:.55rem;gap:10px}.strip-right{display:none}.section{padding:65px 0}.section-head,.about-grid{grid-template-columns:1fr}.service-grid{grid-template-columns:1fr}.service{min-height:170px}.service h3{margin-top:20px}.about{padding:65px 0}.tower{width:45%}.t2{right:38%}.shine{background:linear-gradient(90deg,#102833 0%,#102833b8 60%,#10283344 100%)}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}} 
+</style>
