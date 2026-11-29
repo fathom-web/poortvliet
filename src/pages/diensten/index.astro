@@ -1,0 +1,6 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {detailServices,base} from '../../data/details';
+import {groups} from '../../data/company';
+---
+<BaseLayout title="Alle diensten | J. Poortvliet"><section class="detail-hero"><div class="wrap"><nav class="crumb"><a href={base}>Home</a><span>/</span>Expertise</nav><p class="eyebrow">ONZE EXPERTISE</p><h1>Meer dan<br/>schoonmaak<span>.</span></h1><p>Ontdek de disciplines van Poortvliet.</p></div></section>{groups.map(g=><section class="wrap section catalog-group"><h2>{g}</h2><div class="services">{detailServices.filter(s=>s.group===g).map(s=><article class="service"><h3>{s.title}</h3><p>{s.description}</p><a href={base+'diensten/'+s.slug+'/'}>Bekijk dienst ↗</a></article>)}</div></section>)}</BaseLayout>
