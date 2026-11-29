@@ -1,0 +1,5 @@
+# Preview only. The HTML pages use noindex,nofollow.
+# On a GitHub Pages project subpath this file is informational:
+# crawlers use the robots.txt at the origin root.
+User-agent: *
+Allow: /
