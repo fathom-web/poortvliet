@@ -27,7 +27,7 @@ const labels=isScan?['Locatie','Situatie','Signalen','Samenvatting']:['Locatie',
 <fieldset data-step hidden><legend tabindex="-1">Uw samenvatting</legend><div class="wizard-result" data-result aria-live="polite"></div>
 {isScan&&<p>Dit is een voorbereidende inventarisatie, geen officiële risicoscore of audit. Gebruik de officiële pre-scan voor de gevalideerde beoordeling en vervolgafspraak.</p>}
 <p>Uw antwoorden blijven in deze pagina. Ze worden niet automatisch verstuurd of opgeslagen. Neem uw samenvatting zelf mee naar het officiële formulier.</p>
-<div class="wizard-buttons"><button type="button" class="btn outline" data-copy>Kopieer samenvatting</button><button type="button" class="btn outline" data-download>Download tekst</button><a class="btn red" href={destination}>{isScan?'Open officiële pre-scan':'Open officiële offerteaanvraag'} ↗</a></div>
+<div class="wizard-buttons"><button type="button" class="btn outline" data-copy>Kopieer samenvatting</button><button type="button" class="btn outline" data-download>Download tekst</button><a class="btn red" href={destination}>{isScan?'Open officiële pre-scan':'Open officiële offerteaanvraag'} →</a></div>
 </fieldset>
 <p class="wizard-message" data-message role="status"></p><div class="wizard-nav"><button type="button" class="btn outline" data-prev hidden>← Vorige</button><button type="submit" class="btn red" data-next>Volgende →</button></div>
 </form>
