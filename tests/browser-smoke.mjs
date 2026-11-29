@@ -1,4 +1,4 @@
-import { chromium } from 'playwright';
+import { chromium, webkit } from 'playwright';
 import assert from 'node:assert/strict';
 import { readdir, readFile, mkdir } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -14,12 +14,13 @@ async function routes(dir='dist', rel=''){
  }
  return result;
 }
-const browser=await chromium.launch();
+const engine = process.env.TEST_BROWSER === 'webkit' ? webkit : chromium;
+const browser = await engine.launch();
 try{
  const all=await routes();
  await mkdir('test-results',{recursive:true});
- assert(all.length>=30,'Expected at least 30 HTML routes');
- for(const width of [390,768,1440]){
+ assert(all.length>=31,'Expected at least 31 HTML routes');
+ for(const width of [320,390,430,768,1024,1440,1920]){
   const context=await browser.newContext({viewport:{width,height:900},reducedMotion:'reduce'});
   await context.route('**/*',route=>route.request().url().startsWith('http://127.0.0.1:4321/')?route.continue():route.abort());
   const page=await context.newPage();
@@ -42,6 +43,10 @@ try{
    await menu.click();assert.equal(await menu.getAttribute('aria-expanded'),'true');
    await page.keyboard.press('Escape');assert.equal(await menu.getAttribute('aria-expanded'),'false');
   }
+  await page.locator('.index-drawing summary').click();
+  const glass = page.locator('.plate a[aria-label="Glasbewassing"]');
+  await glass.locator('.plate-zone').click();
+  await page.waitForURL(base+'diensten/glasbewassing/');
   await page.goto(base+'diensten/');
   await page.locator('#service-query').fill('datacenter');
   assert(await page.locator('[data-catalog-item]:visible').count()>0);

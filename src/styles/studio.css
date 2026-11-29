@@ -2,7 +2,7 @@
 body,.site-header{background:var(--paper)}
 .preview{background:#323831}
 .kicker,.cover-figure figcaption,.eyebrow{font-family:ui-monospace,monospace;font-size:.74rem;letter-spacing:.065em;text-transform:uppercase}
-@font-face{font-family:Barlow Condensed;src:url('../assets/BarlowCondensed-Bold.ttf') format('truetype');font-weight:700;font-display:swap}
+@font-face{font-family:Barlow Condensed;src:url('../assets/BarlowCondensed-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
 :root{--paper:#f6f4ed;--poster:#a31526;--display:"Barlow Condensed","Arial Narrow",sans-serif}
 .work-cover{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);background:var(--poster);color:var(--paper)}
 .cover-heading{grid-column:2;grid-row:1;padding:clamp(22px,3vw,54px);display:flex;flex-direction:column;justify-content:space-between}
@@ -102,3 +102,35 @@ body,.site-header{background:var(--paper)}
   .index-print{order:3;min-height:0;aspect-ratio:2.8;margin-top:8px}
   .index-print img{object-position:center 45%}
 }
+
+.service-intro.with-print{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:7%;align-items:center}
+.service-print{position:relative;margin:0;overflow:hidden}
+.service-print img{width:100%;height:clamp(220px,23vw,395px);object-fit:cover}
+.service-print:after,.contact-print:after{content:"";position:absolute;bottom:0;right:0;width:26px;height:32px;background:var(--red);clip-path:polygon(100% 0,100% 100%,0 100%)}
+.contact-print{position:relative}
+.contact-print:after{background:#e5e9e6}
+.detail-list li{line-height:1.55}
+.detail-list li:before{content:"";width:7px;height:1em;background:var(--red);clip-path:polygon(75% 0,100% 0,25% 100%,0 100%);flex:none}
+@media(max-width:650px){
+  .service-intro.with-print{grid-template-columns:1fr;gap:20px}
+  .service-print img{height:clamp(155px,45vw,250px)}
+}
+@media(max-width:370px){
+  .site-header .brand img{width:27px;height:27px}
+  .site-header .brand{gap:5px;font-size:1rem}
+  .site-header .brand small{font-size:.44rem}
+  .site-header .nav{gap:5px}
+  .cover-heading{grid-template-columns:1fr;gap:12px}
+  .cover-heading h1 br{display:none}
+  .cover-heading h1{font-size:13vw}
+  .cover-figure .photo-dot{min-width:34px}
+}
+.archive-sheet{background:#e6e6da;padding:clamp(40px,7vw,110px) 0;scroll-margin-top:90px}
+.archive-sheet .wrap{display:grid;grid-template-columns:.8fr 1.2fr;align-items:start;gap:6%}
+.archive-date{font:700 clamp(5rem,12vw,12rem)/.85 var(--display);color:var(--red);border-top:4px solid;padding-top:12px}
+.archive-sheet h2{font:400 clamp(1.75rem,3.8vw,4rem)/1.05 Georgia,serif;letter-spacing:-.04em}
+.archive-sheet article p:not(.kicker){max-width:48ch}
+.about-link{display:inline-block;margin:8px 0 8px 14px;text-decoration:underline}
+@media(max-width:650px){.archive-sheet .wrap{grid-template-columns:1fr;gap:20px}.archive-date{width:fit-content}}
+@media(max-width:370px){.index-heading.section-rule h2{font-size:2.8rem}}
+#expertise,#home{scroll-margin-top:90px}

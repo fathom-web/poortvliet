@@ -22,3 +22,30 @@
   ::view-transition-old(*),::view-transition-new(*){animation:none!important}
   .hero-picture{touch-action:pan-y pinch-zoom}
 }
+
+/* The diagonal follows the handle in Poortvliet’s original mark. */
+@media(prefers-reduced-motion:no-preference){
+  ::view-transition-old(root){animation:depart-sheet 360ms ease-out both}
+  ::view-transition-new(root){animation:turn-sheet 420ms cubic-bezier(.22,.74,.18,1) both}
+  ::view-transition-group(*){animation-duration:420ms}
+  .index-entry summary .index-toggle:after,.menu-lines,.menu-lines:after{transition:transform .24s ease}
+  .menu[aria-expanded=true] .menu-lines{transform:rotate(-12deg)}
+  .cover-figure .hero-picture img{transform:translateY(var(--shift,0px)) scale(1.055)}
+  .catalog-row h3,.service-intro h1{width:fit-content}
+  @supports (interpolate-size:allow-keywords){
+    :is(.index-entry,.index-drawing,footer details,.faq-search details){interpolate-size:allow-keywords}
+    :is(.index-entry,.index-drawing,footer details,.faq-search details)::details-content{
+      block-size:0;overflow:clip;transition:block-size .26s cubic-bezier(.2,.72,.2,1),content-visibility .26s allow-discrete
+    }
+    :is(.index-entry,.index-drawing,footer details,.faq-search details)[open]::details-content{block-size:auto}
+  }
+  @media(max-width:800px){
+    @supports (transition-behavior:allow-discrete){
+      .js .site-header nav#navlinks{clip-path:inset(0 0 100%);visibility:hidden;transition:clip-path .24s ease,display .24s allow-discrete,visibility .24s}
+      .js .site-header nav#navlinks.open{clip-path:inset(0);visibility:visible;animation:none}
+      @starting-style{.js .site-header nav#navlinks.open{clip-path:inset(0 0 100%)}}
+    }
+  }
+}
+@keyframes depart-sheet{to{opacity:.88}}
+@keyframes turn-sheet{from{clip-path:polygon(-12% 0,-1% 0,-12% 100%,-12% 100%)}to{clip-path:polygon(-12% 0,112% 0,101% 100%,-12% 100%)}}

@@ -1,4 +1,4 @@
-# Poortvliet 2.0 — statische demonstratiewebsite
+# Poortvliet 4.1 — Signature Edition
 
 Onafhankelijk ontwerpconcept op basis van https://jpoortvliet.nl/. Geen officiële website. De huidige productieomgeving wordt niet aangepast.
 
@@ -9,7 +9,7 @@ https://fathom-web.github.io/poortvliet/ — beschikbaarheid afhankelijk van Git
 Gebruik Node.js 22, `npm install` (of `npm ci` met lockfile), `npm run dev`. Voor een productieachtige preview: `npm run build`, `python3 scripts/check-build.py`, `npm run preview`. De preview gebruikt het basispad /poortvliet/.
 
 ## Architectuur
-Astro static output, gedeelde layout, centrale bedrijfsgegevens, 17 dienstpagina's, zoekfuncties, browser-only offertevoorbereiding en pre-scan, interactieve historie. Geen database, eigen backend, AI of analytics. Aanvragen uitsluitend via de officiële website. Externe fotografie vereist goedkeuring vóór definitief gebruik.
+Astro static output, gedeelde layout, centrale bedrijfsgegevens, 17 dienstpagina's, zoekfuncties, browser-only offertevoorbereiding en pre-scan, interactieve historie. Geen database, eigen backend, AI of analytics. Aanvragen uitsluitend via de officiële website. De bestaande bedrijfsfotografie wordt met toestemming lokaal geleverd.
 
 ## Publicatie
 GitHub Actions bouwt en valideert de preview voor deployment. In Settings > Pages moet GitHub Actions als bron zijn ingesteld. De workflow publiceert alleen vanaf main of via een handmatige run op main. Alle HTML-pagina's blijven noindex. Geen productie-DNS wijzigen.
@@ -20,4 +20,4 @@ GitHub Actions bouwt en valideert de preview voor deployment. In Settings > Page
 - docs/RELEASE-CHECKLIST.md: acceptatie en productiegates.
 - docs/CODEX-GRAND-FINALE.md: eindopdracht voor Codex.
 
-Status: 2.0 RC-concept. Code geïmplementeerd; live deployment, browsertests en Lighthouse-scores nog niet bevestigd.
+De ontwerpvergelijking, browsertests, Lighthouse-metingen en URL-mapping staan in [de oplevering van versie 4.1](docs/signature/README.md).
