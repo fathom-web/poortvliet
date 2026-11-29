@@ -1,17 +1,23 @@
-# Poortvliet — websiteconcept
+# Poortvliet 2.0 — statische demonstratiewebsite
 
-Onafhankelijk ontwikkelconcept voor een modernere statische website, gebaseerd op de publiek zichtbare dienstverlening van https://jpoortvliet.nl/. Geen officiële livewebsite.
+Onafhankelijk ontwerpconcept op basis van https://jpoortvliet.nl/. Geen officiële website. De huidige productieomgeving wordt niet aangepast.
 
-## Doel
-Premium zakelijk design, sterke typografie, echte bedrijfsfotografie na toestemming, subtiele maar duidelijk zichtbare beweging, uitstekende mobiele bediening.
-
-## Techniek
-Astro (statische uitvoer), CSS en lichte JavaScript-interacties. Geen database, eigen backend, AI, accounts of betaalde runtime. Codex kan Tailwind en GSAP toevoegen als dat aantoonbaar meerwaarde heeft.
+## Preview
+https://fathom-web.github.io/poortvliet/ — beschikbaarheid afhankelijk van GitHub Pages en een geslaagde deployment.
 
 ## Lokaal
-Installeer een ondersteunde Node.js LTS-versie, voer `npm install` en `npm run dev` uit. Met `npm run build` wordt de statische versie in `dist/` gegenereerd.
+Gebruik Node.js 22, `npm install` (of `npm ci` met lockfile), `npm run dev`. Voor een productieachtige preview: `npm run build`, `python3 scripts/check-build.py`, `npm run preview`. De preview gebruikt het basispad /poortvliet/.
 
-## Status
-Eerste ontwerp en technische basis; niet gepubliceerd of goedgekeurd. De bestaande website blijft onaangetast. Controleer alle inhoud, URL's, rechten op beeldmateriaal, formulieren, toegankelijkheid en prestaties voor een eventuele migratie.
+## Architectuur
+Astro static output, gedeelde layout, centrale bedrijfsgegevens, 17 dienstpagina's, zoekfuncties, browser-only offertevoorbereiding en pre-scan, interactieve historie. Geen database, eigen backend, AI of analytics. Aanvragen uitsluitend via de officiële website. Externe fotografie vereist goedkeuring vóór definitief gebruik.
 
-Zie AGENTS.md voor de Codex-opdracht.
+## Publicatie
+GitHub Actions bouwt en valideert de preview voor deployment. In Settings > Pages moet GitHub Actions als bron zijn ingesteld. De workflow publiceert alleen vanaf main of via een handmatige run op main. Alle HTML-pagina's blijven noindex. Geen productie-DNS wijzigen.
+
+## Handoff
+- AGENTS.md: permanente projectinstructies.
+- docs/CONTENT-INVENTORY.md: bronnen, inventarisatie en openstaande content-/rechtenvragen.
+- docs/RELEASE-CHECKLIST.md: acceptatie en productiegates.
+- docs/CODEX-GRAND-FINALE.md: eindopdracht voor Codex.
+
+Status: 2.0 RC-concept. Code geïmplementeerd; live deployment, browsertests en Lighthouse-scores nog niet bevestigd.
