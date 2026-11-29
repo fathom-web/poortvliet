@@ -58,6 +58,8 @@ try{
   await page.locator('[data-era]').last().click();
   assert.equal(await page.locator('[data-history-panel]:visible').count(),1);
   assert.equal(await page.locator('[data-era]').last().getAttribute('aria-pressed'),'true');
+  await page.goto(base+'offerte/?dienst=cleanrooms');
+  assert(await page.locator('input[data-slug="cleanrooms"]').isChecked(),'Service selection preserved from detail page');
   await page.goto(base+'offerte/');
   const next=page.locator('[data-next]');
   await next.click();assert(await page.locator('[data-step]').first().isVisible());
