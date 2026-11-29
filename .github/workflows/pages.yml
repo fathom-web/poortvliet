@@ -21,11 +21,14 @@ jobs:
       - run: |
           if [ -f package-lock.json ]; then npm ci; else npm install; fi
       - run: npm run build
+      - name: Validate built HTML and internal links
+        run: python3 scripts/check-build.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
   deploy:
+    if: github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
     environment:
