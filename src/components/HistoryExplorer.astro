@@ -1,7 +1,39 @@
 ---
-const {sections}=Astro.props;
+const {sections} = Astro.props;
 ---
-<section data-history class="history-explorer"><div class="history-controls" data-history-controls hidden><p class="eyebrow accent">KIES EEN JAAR</p><div class="history-years">{sections.map((s:string[],i:number)=><button type="button" data-era={i} aria-pressed={i===0}>{s[0].split(' — ')[0]}</button>)}</div></div>{sections.map((s:string[],i:number)=><article class="info-block history-panel" data-history-panel={i}><h2>{s[0]}</h2><p>{s[1]}</p></article>)}</section>
+<section data-history class="history-explorer">
+  <div class="history-controls" data-history-controls hidden>
+    <p class="eyebrow accent">Kies een jaar</p>
+    <div class="history-years">{sections.map(([title]:string[],i:number)=><button type="button" data-era={i} aria-controls={'jaar-'+i} aria-pressed={i===0}>{title.split(' — ')[0]}</button>)}</div>
+  </div>
+  {sections.map(([title,description]:string[],i:number)=><article class="chronicle" id={'jaar-'+i} data-history-panel={i}>
+    <h2><span>{title.split(' — ')[0]}</span> {title.split(' — ')[1]}</h2>
+    <p>{description}</p>
+  </article>)}
+</section>
+<style>
+.history-years{display:flex;flex-wrap:wrap;gap:4px}
+.history-years button{min-height:44px}
+.chronicle{border-left:3px solid var(--red);padding:0 0 0 clamp(16px,3vw,32px);margin-top:24px}
+.chronicle h2{font:400 clamp(1.5rem,3vw,2.5rem)/1.08 Georgia,serif}
+.chronicle h2 span{display:block;margin-bottom:12px;color:var(--red);font:700 clamp(4rem,7vw,7rem)/.9 var(--display)}
+.chronicle p{max-width:48ch}
+</style>
 <script>
-const root=document.querySelector<HTMLElement>('[data-history]');if(root){const buttons=[...root.querySelectorAll<HTMLButtonElement>('[data-era]')],panels=[...root.querySelectorAll<HTMLElement>('[data-history-panel]')];function select(i:number){buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));panels.forEach((p,j)=>p.hidden=i!==j);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)panels[i]?.animate([{opacity:.3,transform:'translateY(8px)'},{opacity:1,transform:'translateY(0)'}],{duration:280});}buttons.forEach((b,i)=>b.addEventListener('click',()=>select(i)));root.querySelector<HTMLElement>('[data-history-controls]')!.hidden=false;select(0);}
+const root=document.querySelector<HTMLElement>('[data-history]');
+if(root){
+  const buttons=[...root.querySelectorAll<HTMLButtonElement>('[data-era]')];
+  const panels=[...root.querySelectorAll<HTMLElement>('[data-history-panel]')];
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  function select(index:number,animate:boolean){
+    buttons.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)));
+    panels.forEach((panel,i)=>panel.hidden=i!==index);
+    if(animate&&!reduced.matches){
+      panels[index].animate([{clipPath:'inset(0 0 0 8%)',transform:'translateX(-5px)'},{clipPath:'inset(0)',transform:'none'}],{duration:280,easing:'ease-out'});
+    }
+  }
+  buttons.forEach((button,i)=>button.addEventListener('click',()=>select(i,true)));
+  root.querySelector<HTMLElement>('[data-history-controls]')!.hidden=false;
+  select(0,false);
+}
 </script>

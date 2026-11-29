@@ -16,7 +16,7 @@ const detailRows = [
       "Gevelglas en atria",
       "Osmosebewassing en hoogwerkers"
     ],
-    "Periodiek of na bouw- en schilderwerk."
+    "Voor hoge ramen gebruikt Poortvliet onder meer telewash met een telescoopsteel of een hoogwerker. De bereikbaarheid van de gevel bepaalt de werkwijze."
   ],
   [
     "vloeronderhoud",
@@ -79,7 +79,7 @@ const detailRows = [
       "WTW-installaties",
       "Kanaalreiniging en vervanging"
     ],
-    "De aanpak wordt afgestemd op het ventilatiesysteem en de onderhoudsbehoefte."
+    "Bij mechanische ventilatie gaat het onder meer om de box, kanalen en ventielen. Bij warmteterugwinning komen ook de warmtewisselaar en de filters aan bod."
   ],
   [
     "cleanrooms-en-datacenters",

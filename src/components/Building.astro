@@ -1,20 +1,35 @@
 ---
 import {base} from '../data/details';
-const parts = [
-  {name:'Glasbewassing', slug:'glasbewassing', x:55, y:66, line:34},
-  {name:'Schoonmaak', slug:'schoonmaak', x:103, y:127, line:105},
-  {name:'Vloeronderhoud', slug:'vloeronderhoud', x:159, y:157, line:176}
+const rooms = [
+  {title:'Glasbewassing',slug:'glasbewassing',zone:'M24 39H86V134H24Z',line:'M55 65H128L151 38H219',y:38},
+  {title:'Schoonmaak',slug:'schoonmaak',zone:'M100 91H182V143H100Z',line:'M142 101H169L187 103H219',y:103},
+  {title:'Vloeronderhoud',slug:'vloeronderhoud',zone:'M17 145H189V168H17Z',line:'M83 154H171L187 170H219',y:170}
 ];
 ---
-<svg class="work-section" viewBox="0 0 380 210" role="group" aria-label="Diensten aan het raam, in het interieur en op de vloer">
-  <g fill="none" stroke="currentColor" stroke-width="2">
-    <path d="M16 159H194V23H16Z M10 19H200 M10 165H200 M31 35H80V103H31Z M55 35V103 M31 70H80 M27 106H84"/>
-    <path d="M89 123H148V128H89Z M94 128V156 M143 128V156 M157 109V138H174V156 M157 138V156 M59 159L68 164 M80 159L89 164 M101 159L110 164"/>
+<svg class="work-section plate" viewBox="0 0 375 200" role="group" aria-label="Doorsnede van een werkruimte. Kies een bouwdeel of dienst.">
+  <defs><pattern id="cut-hatch" patternUnits="userSpaceOnUse" width="5" height="5"><path d="M0 5 5 0" stroke="#746f60" stroke-width=".8"/></pattern></defs>
+  <g stroke="currentColor" fill="none" stroke-width="1.3">
+    <path d="M14 165V25H192V164H186V31H20V165ZM9 165H198V173H9Z" fill="url(#cut-hatch)"/>
+    <path d="M29 42H81V129H29ZM33 46H77V125H33ZM55 46V125M33 84H77M25 133H86"/>
+    <path d="M105 97H161V102H105ZM110 102V145M156 102V145M164 80H170V119H185V124H164ZM168 124V145M182 124V145M20 146H186M20 151H186M20 160H186"/>
+    <path d="M25 15H180M25 11V19M180 11V19M22 183H186M22 179V187M186 179V187" opacity=".4"/>
   </g>
-  {parts.map(part=><a href={base+'diensten/'+part.slug+'/'} aria-label={part.name}>
-    <path d={'M'+part.x+' '+part.y+' L206 '+part.line+' H223'} fill="none" stroke="currentColor"/>
-    <circle cx={part.x} cy={part.y} r="5"/>
-    <rect x="223" y={part.line-23} width="157" height="48" fill="transparent"/>
-    <text x="230" y={part.line+5}>{part.name}</text>
+  {rooms.map(room=><a href={base+'diensten/'+room.slug+'/'} aria-label={room.title}>
+    <path class="plate-zone" d={room.zone}/>
+    <path class="leader" d={room.line} pathLength="1"/>
+    <rect x="213" y={room.y-29} width="162" height="58" fill="transparent"/>
+    <text x="224" y={room.y+5}>{room.title}</text>
   </a>)}
 </svg>
+<style>
+.plate{display:block;width:100%;max-width:720px;padding:4px}
+.plate-zone{fill:#a31526;fill-opacity:.07;stroke:transparent}
+.leader{fill:none;stroke:currentColor;stroke-width:1.3;pointer-events:none}
+.plate a:is(:hover,:focus-visible,:active) .plate-zone{fill-opacity:.29;stroke:currentColor}
+.plate a:is(:hover,:focus-visible) text{text-decoration:underline}
+@media(prefers-reduced-motion:no-preference){
+  .plate-zone{transition:fill-opacity .22s}
+  .plate a:is(:hover,:focus-visible) .leader{stroke-dasharray:1;animation:trace .32s ease-out}
+}
+@keyframes trace{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+</style>
