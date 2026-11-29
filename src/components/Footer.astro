@@ -25,7 +25,7 @@ const directories = [
       </div>
       <figure>
         <img src={base+'werk/gracht-480.webp'} alt="De bedrijfswagen van Poortvliet aan een Amsterdamse gracht" width="800" height="600" loading="lazy"/>
-        <figcaption>J. Poortvliet BV · Amsterdam</figcaption>
+        <figcaption><img src={base+'poortvliet-logo.png'} alt="" width="24" height="24" loading="lazy"/>J. Poortvliet BV · Amsterdam</figcaption>
       </figure>
     </div>
     <div class="directory">
@@ -43,8 +43,9 @@ const directories = [
   .telephone{display:block;width:fit-content;white-space:nowrap;font:700 clamp(3.3rem,7.4vw,7.9rem)/1.08 var(--display);letter-spacing:-.025em}
   .email{display:inline-flex;align-items:center;gap:14px;min-height:44px;border-bottom:1px solid currentColor;font-size:clamp(1rem,1.6vw,1.45rem)}
   figure{margin:0;background:#fffcf3;color:#313830;padding:8px;transform:rotate(2deg)}
-  figure img{width:100%;aspect-ratio:2/1;object-fit:cover;object-position:50% 50%}
-  figcaption{padding:7px 2px 0;font: .69rem ui-monospace,monospace}
+  figure > img{width:100%;aspect-ratio:2/1;object-fit:cover;object-position:50% 50%}
+  figcaption img{width:24px;height:24px;flex:none}
+  figcaption{display:flex;align-items:center;gap:8px;padding:7px 2px 0;font: .69rem ui-monospace,monospace}
   .directory{display:grid;grid-template-columns:1fr 1fr;gap:28px;padding:32px 0}
   address{font-style:normal;line-height:1.5}
   details{margin:0;padding:0;border:0;border-top:1px solid #8a958e}
