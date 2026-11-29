@@ -5,11 +5,11 @@ const home = import.meta.env.BASE_URL.replace(/\/$/,'') + '/';
 ---
 <div class="preview"><div class="wrap">ONAFHANKELIJK WEBSITECONCEPT <a href={origin}>Officiële website ↗</a></div></div>
 <header class="site-header"><div class="wrap nav">
-<a class="brand" href={home}><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span>J. POORTVLIET <small>BV · AMSTERDAM · SINDS 1942</small></span></a>
-<button type="button" class="menu" aria-expanded="false" aria-controls="navlinks">Menu <span aria-hidden="true">☰</span></button>
+<a class="brand" href={home}><span>J. POORTVLIET <small>BV · AMSTERDAM · SINDS 1942</small></span></a>
+<button type="button" class="menu" aria-expanded="false" aria-controls="navlinks">Menu <span class="menu-lines" aria-hidden="true"></span></button>
 <nav id="navlinks" aria-label="Hoofdnavigatie">
-<details class="mega"><summary>Expertise <span aria-hidden="true">⌄</span></summary><div class="mega-panel"><div class="mega-top"><strong>Onze expertise</strong><a href={home+'diensten/'} data-reset-filter>Alle diensten ↗</a></div><div class="mega-grid">{groups.map(g=><div><h2>{g}</h2>{detailServices.filter(s=>s.group===g).map(s=><a href={home+'diensten/'+s.slug+'/'}>{s.title} <span aria-hidden="true">↗</span></a>)}</div>)}</div></div></details>
-<a href={home+'#sectoren'}>Sectoren</a><a href={home+'over-ons/'}>Over ons</a><a href={home+'historie/'}>Historie</a><a href={home+'faq/'}>FAQ</a><a class="nav-cta" href={home+'contact/'}>Contact ↗</a>
+<details class="mega"><summary>Diensten <span class="chevron-icon" aria-hidden="true"></span></summary><div class="mega-panel"><div class="mega-top"><strong>Onze expertise</strong><a href={home+'diensten/'} data-reset-filter>Alle diensten <span class="arrow-icon" aria-hidden="true"></span></a></div><div class="mega-grid">{groups.map(g=><div><h2>{g}</h2>{detailServices.filter(s=>s.group===g).map(s=><a href={home+'diensten/'+s.slug+'/'}>{s.title} <span class="arrow-icon" aria-hidden="true"></span></a>)}</div>)}</div></div></details>
+<a href={home+'#sectoren'}>Sectoren</a><a href={home+'over-ons/'}>Over ons</a><a href={home+'historie/'}>Historie</a><a href={home+'faq/'}>FAQ</a><a class="nav-cta" href={home+'contact/'}>Contact</a>
 </nav></div><div class="progress" aria-hidden="true"></div></header>
 <script>
 const menu=document.querySelector<HTMLButtonElement>('.menu');
