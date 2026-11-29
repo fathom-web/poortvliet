@@ -1,0 +1,7 @@
+---
+import {fullFaq} from '../data/info';
+---
+<section class="faq-search" data-faq><div data-faq-controls hidden><label for="faq-query">Zoek in veelgestelde vragen</label><input id="faq-query" type="search" placeholder="Bijv. offerte, werktijden of kwaliteit"/><p data-count role="status"></p></div><div>{fullFaq.map(q=><details data-question><summary>{q[0]}</summary><p>{q[1]}</p></details>)}</div><p data-empty hidden>Geen vragen gevonden. Probeer een andere zoekterm.</p></section>
+<script>
+const root=document.querySelector<HTMLElement>('[data-faq]');if(root){const input=root.querySelector<HTMLInputElement>('input')!,items=[...root.querySelectorAll<HTMLElement>('[data-question]')],count=root.querySelector<HTMLElement>('[data-count]')!,empty=root.querySelector<HTMLElement>('[data-empty]')!;const update=()=>{const terms=input.value.toLocaleLowerCase('nl').trim().split(/\s+/).filter(Boolean);let n=0;items.forEach(item=>{const match=terms.every(t=>item.textContent?.toLocaleLowerCase('nl').includes(t));item.hidden=!match;if(match)n++;});count.textContent=n+' van '+items.length+' vragen';empty.hidden=n!==0;};input.addEventListener('input',update);root.querySelector<HTMLElement>('[data-faq-controls]')!.hidden=false;update();}
+</script>
