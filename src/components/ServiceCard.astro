@@ -1,0 +1,6 @@
+---
+import {serviceId} from '../data/company';
+const {service,index}=Astro.props;
+const [title,description,group]=service;
+---
+<article class="service reveal" id={serviceId(title)} data-category={group}><div class="service-num"><span>{String(index+1).padStart(2,'0')}</span><span>{group}</span></div><h3>{title}</h3><p>{description}</p><a href="#contact" aria-label={'Informeer naar '+title}>Meer weten <span>↗</span></a></article>
