@@ -12,7 +12,7 @@ const labels=isScan?['Locatie','Situatie','Signalen','Samenvatting']:['Locatie',
 <div data-interactive hidden>
 <p class="eyebrow accent">{isScan?'VOORBEREIDENDE INVENTARISATIE':'UW AANVRAAG VOORBEREIDEN'}</p>
 <ol class="wizard-progress">{labels.map((label,i)=><li data-indicator={i}><span>{i+1}</span><b>{label}</b></li>)}</ol>
-<form data-wizard-form>
+<form data-wizard-form novalidate autocomplete="off">
 <fieldset data-step><legend tabindex="-1">Vertel ons over uw locatie</legend>
 <label>Type locatie<select name="Locatietype" required><option value="">Maak een keuze</option>{['Kantoor','VvE / wooncomplex','Retail','Onderwijs','Logistiek','Productie','Cleanroom','Datacenter','Overig'].map(x=><option>{x}</option>)}</select></label>
 <div class="field-grid"><label>Regio / plaats<input name="Regio" autocomplete="off" placeholder="Bijv. Amsterdam"/></label><label>Oppervlakte (m²)<input name="Oppervlakte (m²)" type="number" min="1" step="1" placeholder="Bijv. 1200"/></label></div>
@@ -41,6 +41,6 @@ function summarize(){const values=new FormData(form);const grouped=new Map<strin
 form.addEventListener('submit',e=>{e.preventDefault();if(step>=steps.length-1)return;const fields=[...steps[step].querySelectorAll<HTMLInputElement|HTMLSelectElement|HTMLTextAreaElement>('input,select,textarea')];if(fields.some(f=>!f.reportValidity()))return;if(step===1&&root.dataset.mode==='quote'&&!form.querySelector('input[name="Dienst"]:checked')){msg.textContent='Selecteer ten minste één dienst.';steps[step].querySelector('input')?.focus();return;}step++;if(step===steps.length-1)summarize();show(true);});
 prev.addEventListener('click',()=>{if(step>0)step--;show(true);});
 root.querySelector('[data-copy]')?.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(summary);msg.textContent='Samenvatting gekopieerd.';}catch{msg.textContent='Kopiëren is niet beschikbaar. Gebruik Download tekst.';}});
-root.querySelector('[data-download]')?.addEventListener('click',()=>{const url=URL.createObjectURL(new Blob([summary],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='poortvliet-aanvraag.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});panel.hidden=false;show();
+root.querySelector('[data-download]')?.addEventListener('click',()=>{const url=URL.createObjectURL(new Blob([summary],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='poortvliet-aanvraag.txt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);});show();panel.hidden=false;
 });
 </script>
