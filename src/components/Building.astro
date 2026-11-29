@@ -1,0 +1,21 @@
+---
+import {base} from '../data/details';
+const floors = [
+  {title:'Glasbewassing',slug:'glasbewassing'},
+  {title:'Schoonmaak',slug:'schoonmaak'},
+  {title:'Vloeronderhoud',slug:'vloeronderhoud'}
+];
+---
+<div class="building">
+  <div><p class="kicker">Gebouwdoorsnede</p><h3>Onderhoud per verdieping</h3><p>Kies een laag in de tekening om de dienst te bekijken.</p></div>
+  <svg viewBox="0 0 400 222" role="group" aria-label="Diensten in een schematische gebouwdoorsnede">
+    <path d="M12 42 82 10 238 10 168 42Z" fill="#d4d2bf" stroke="currentColor"/>
+    {floors.map((floor,i)=><a href={base+'diensten/'+floor.slug+'/'} aria-label={floor.title} transform={'translate(0 '+(i*53)+')'}>
+      <rect x="10" y="42" width="385" height="53" fill="transparent"/>
+      <path class="floor-face" d="M12 42H168V95H12Z M168 42 238 10V63L168 95Z"/>
+      <path d="M22 52H156V82H22Z M64 52V82 M108 52V82 M181 45 225 25V53L181 73Z" fill="none" stroke="currentColor"/>
+      <path d="M206 53H252" stroke="currentColor" pointer-events="none"/><circle cx="206" cy="53" r="3" fill="currentColor"/>
+      <text x="262" y="58">{floor.title}</text>
+    </a>)}
+  </svg>
+</div>

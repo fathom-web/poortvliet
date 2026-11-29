@@ -16,7 +16,7 @@ De officiële website is leidend. De 17 dienstpagina's zijn beknopte samenvattin
 De officiële navigatie bevat ook afzonderlijke landingspagina's voor audit/pre-scan, kantoren, Amsterdam Zuidoost en VvE. Hun exacte URL's, teksten, metadata en redirects moeten in Codex worden geïnventariseerd. Verwijder geen bestaande landingspagina's tijdens een migratie.
 
 ## Fotografie
-Vier bestaande foto's onder https://jpoortvliet.nl/wp-content/uploads/2017/01/ zijn tijdens de broncontrole bereikbaar gebleken: Poortvliet_Schoonmaak_Glazenwasser.jpg, Poortvliet_Schoonmaak_Glazenwasser_betrouwbaar_V2.jpg, Poortvliet_Schoonmaak_Glazenwasser_oog_voor_detail_V2-1.jpg, Poortvliet_Schoonmaak_Glazenwasser_ervaring_vriendelijk_snel_V2.jpg. Ze worden op de demo extern geladen; niet gekopieerd. Vraag toestemming voor verdere publicatie, verwerking en lokale WebP/AVIF-versies, inclusief portretrechten. De originele logobron is nog niet geverifieerd; het huidige woordmerk en favicon zijn concepten.
+Vier bestaande foto's onder https://jpoortvliet.nl/wp-content/uploads/2017/01/ zijn tijdens de broncontrole bereikbaar gebleken: Poortvliet_Schoonmaak_Glazenwasser.jpg, Poortvliet_Schoonmaak_Glazenwasser_betrouwbaar_V2.jpg, Poortvliet_Schoonmaak_Glazenwasser_oog_voor_detail_V2-1.jpg, Poortvliet_Schoonmaak_Glazenwasser_ervaring_vriendelijk_snel_V2.jpg. Ze worden op de demo extern geladen; niet gekopieerd. De opdrachtgever heeft gebruik van het materiaal van de officiële site bevestigd. Voor het geverifieerde beeldmerk en de toepassing in de demo, zie [de ontwerpcontrole](review/README.md).
 
 ## Te verifiëren met eigenaar
 - De privacyverklaring van april 2024 noemt een ander adres en telefoonnummer dan de actuele contactpagina. Laat de eigenaar dit beoordelen en actualiseren.
