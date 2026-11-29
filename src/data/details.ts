@@ -79,7 +79,7 @@ const detailRows = [
       "WTW-installaties",
       "Kanaalreiniging en vervanging"
     ],
-    "Ventilatieonderhoud is sinds 1999 onderdeel van de expertise."
+    "De aanpak wordt afgestemd op het ventilatiesysteem en de onderhoudsbehoefte."
   ],
   [
     "cleanrooms-en-datacenters",
