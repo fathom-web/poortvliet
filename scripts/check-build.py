@@ -9,7 +9,7 @@ BASE = "/poortvliet/"
 ORIGIN = "https://fathom-web.github.io"
 ERRORS = []
 PAGES = {}
-EXPECTED = {"", "diensten/", "over-ons/", "historie/", "werken-bij/", "contact/", "offerte/", "pre-scan/", "faq/", "privacy/", "404.html"}
+EXPECTED = {"", "diensten/", "over-ons/", "historie/", "werken-bij/", "contact/", "offerte/", "pre-scan/", "faq/", "privacy/", "404.html", "kantoorschoonmaak-amsterdam/", "schoonmaakbedrijf-amsterdam-zuidoost/"}
 SLUGS = "schoonmaak glasbewassing vloeronderhoud gevel-en-hogedrukreiniging opleveringsschoonmaak mutatieonderhoud-en-deelrenovatie huismeester-en-handyman schilderwerken ventilatiereiniging cleanrooms-en-datacenters wasservice plaagdierbeheersing algen-en-mosbestrijding disposables-en-dispensers kwaliteitsmetingen-en-projectadvies cleanrooms datacenters".split()
 EXPECTED |= {"diensten/" + slug + "/" for slug in SLUGS}
 
