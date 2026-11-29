@@ -1,6 +1,6 @@
 import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
-import { readdir, readFile } from 'node:fs/promises';
+import { readdir, readFile, mkdir } from 'node:fs/promises';
 import { join } from 'node:path';
 
 const base = 'http://127.0.0.1:4321/poortvliet/';
@@ -17,6 +17,7 @@ async function routes(dir='dist', rel=''){
 const browser=await chromium.launch();
 try{
  const all=await routes();
+ await mkdir('test-results',{recursive:true});
  assert(all.length>=30,'Expected at least 30 HTML routes');
  for(const width of [390,768,1440]){
   const context=await browser.newContext({viewport:{width,height:900},reducedMotion:'reduce'});
@@ -29,9 +30,13 @@ try{
    assert.equal(await page.locator('h1').count(),1,path+' h1');
    assert(await page.locator('main').isVisible(),path+' main');
    const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2);
+   if(overflow){const offenders=await page.evaluate(()=>[...document.querySelectorAll('body *')].map(e=>({tag:e.tagName,cls:typeof e.className==='string'?e.className:'',right:Math.round(e.getBoundingClientRect().right)})).filter(e=>e.right>innerWidth+2).slice(0,12));console.error('Overflow details:',offenders);await page.screenshot({path:'test-results/overflow-'+width+'.png',fullPage:true});}
    assert(!overflow,'Horizontal overflow '+width+' '+path);
   }
   await page.goto(base);
+  assert.equal(await page.locator('.expertise-block').count(),4,'Expected four editorial service groups');
+  assert.equal(await page.locator('.service-num').count(),0,'No numbered service cards on homepage');
+  await page.screenshot({path:'test-results/home-'+width+'.png',fullPage:true});
   if(width<=800){
    const menu=page.getByRole('button',{name:'Menu'});
    await menu.click();assert.equal(await menu.getAttribute('aria-expanded'),'true');
