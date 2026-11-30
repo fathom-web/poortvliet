@@ -14,8 +14,8 @@ const preparation = ['offerte','pre-scan'].includes(page.slug);
     <nav class="crumb" aria-label="Broodkruimel"><a href={base}>Home</a><span>/</span>{page.label}</nav>
     <h1>{page.title}<span>.</span></h1><p>{page.intro}</p>
     {preparation&&<div class="route-choice">
-      <a class="btn red" href={page.external}>{page.slug==='offerte'?'Naar de officiële prijsopgave':'Naar de officiële pre-scan'} <span class="arrow-icon" aria-hidden="true"></span></a>
-      <a class="editorial-link" href="#voorbereiden">Eerst voorbereiden op deze demo</a>
+      <a class="btn red" href="#voorbereiden">{page.slug==='offerte'?'Start uw aanvraag':'Start de pre-scan'} <span class="arrow-icon" aria-hidden="true"></span></a>
+
     </div>}
     {page.slug==='contact'&&<div class="route-choice"><a class="editorial-link" href="tel:+31620748423">Bel Brian Jungblut · 06 207 484 23</a><a class="editorial-link" href="mailto:info@jpoortvliet.nl">info@jpoortvliet.nl</a></div>}
   </div></section>
@@ -24,7 +24,7 @@ const preparation = ['offerte','pre-scan'].includes(page.slug);
       <RequestWizard mode={page.slug==='offerte'?'quote':'scan'}/>:page.sections.map(s=><article class="info-block"><h2>{s[0]}</h2><p>{s[1]}</p></article>)}
     {page.slug==='contact'&&<p>Het telefoonnummer is uitsluitend bedoeld voor vragen over de dienstverlening.</p>}
   </div><aside class="detail-aside">
-    {preparation?<><h2>Wat gebeurt er met uw antwoorden?</h2><p>Uw voorbereiding blijft in deze browser. U kunt de samenvatting kopiëren of downloaden. U dient uw aanvraag zelf in via het officiële formulier.</p>{page.sections.slice(0,1).map(s=><div><h3>{s[0]}</h3><p>{s[1]}</p></div>)}</>:
-      <>{page.photo&&<img src={page.photo} alt="Medewerker uit de bedrijfsfotografie van Poortvliet" loading="lazy"/>}<p class="eyebrow">J. POORTVLIET BV</p><a class="btn red" href={page.external||base+page.cta+'/'}>{page.ctaLabel} <span class="arrow-icon" aria-hidden="true"></span></a>{page.slug==='contact'&&<p>U gaat naar het officiële contactformulier.</p>}</>}
+    {preparation?<><h2>Wat gebeurt er met uw antwoorden?</h2><p>Uw antwoorden gaan automatisch mee in uw aanvraag. Vul aan het einde uw naam en e-mailadres in. U verstuurt het ingevulde bericht vanuit uw eigen mailprogramma.</p>{page.sections.slice(0,1).map(s=><div><h3>{s[0]}</h3><p>{s[1]}</p></div>)}</>:
+      <>{page.photo&&<img src={page.photo} alt="Medewerker uit de bedrijfsfotografie van Poortvliet" loading="lazy"/>}<p class="eyebrow">J. POORTVLIET BV</p><a class="btn red" href={page.external||base+page.cta+'/'}>{page.ctaLabel} <span class="arrow-icon" aria-hidden="true"></span></a></>}
   </aside></section>
 </BaseLayout>

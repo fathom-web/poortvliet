@@ -14,6 +14,22 @@ async function routes(dir='dist', rel=''){
  }
  return result;
 }
+async function verifyMail(page, subject, expected) {
+ const submit = page.getByRole('button',{name:'Open ingevulde e-mail'});
+ await submit.click();
+ assert(await page.locator('[data-mail-retry]').isHidden());
+ await page.getByLabel('Naam',{exact:true}).fill('Test & Controle');
+ await page.getByLabel('E-mailadres',{exact:true}).fill('voorbeeld@example.org');
+ // Inspect the mail draft without invoking a mail client or sending a request.
+ await page.locator('[data-mail-retry]').evaluate(link=>link.addEventListener('click',event=>event.preventDefault()));
+ await submit.click();
+ const mail = new URL(await page.locator('[data-mail-retry]').getAttribute('href'));
+ assert.equal(mail.protocol,'mailto:');
+ assert.equal(mail.pathname,'info@jpoortvliet.nl');
+ assert.equal(mail.searchParams.get('subject'),subject);
+ for(const text of [...expected,'Test & Controle','voorbeeld@example.org']) assert(mail.searchParams.get('body').includes(text));
+}
+
 const engine = process.env.TEST_BROWSER === 'webkit' ? webkit : chromium;
 const browser = await engine.launch();
 try{
@@ -77,10 +93,13 @@ try{
   const [download]=await Promise.all([page.waitForEvent('download'),page.locator('[data-download]').click()]);
   assert.equal(download.suggestedFilename(),'poortvliet-aanvraag.txt');
   const file=await download.path();assert((await readFile(file,'utf8')).includes('Kantoor'));
+  await verifyMail(page,'Offerteaanvraag',['Kantoor','Dienst','Start','Frequentie']);
   await page.goto(base+'pre-scan/');
   await page.locator('select[name="Locatietype"]').selectOption('Kantoor');
   await next.click();await next.click();await page.locator('input[name="Signaal"]').first().check();await next.click();
   assert((await page.locator('[data-result]').textContent()).includes('Onduidelijke werkinstructies'));
+  assert((await page.locator('[data-result]').textContent()).includes('6/35'));
+  await verifyMail(page,'Vervolgafspraak na pre-scan',['Kantoor','6/35','Laag risico','Onduidelijke werkinstructies','Verbeterpunten']);
   assert.deepEqual(errors,[],'Browser errors at '+width);
   await context.close();
   console.log('PASS: '+width+'px — '+all.length+' routes and interaction checks');

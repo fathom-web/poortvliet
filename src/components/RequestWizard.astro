@@ -1,45 +1,64 @@
 ---
 import {detailServices} from '../data/details';
-import {origin,scan} from '../data/company';
 const {mode='quote'}=Astro.props;
 const isScan=mode==='scan';
-const destination=isScan?scan:origin+'/prijsopgave/';
 const signals=['Onduidelijke werkinstructies','Geen opleverchecks','Terugkerende klachten of herstelwerk','Vervuiling op lastig bereikbare plekken','Geen geplande kwaliteitscontrole','Wisselende uitvoering','Weinig rapportage','Risico’s rond veiligheid, contaminatie of compliance'];
 const labels=isScan?['Locatie','Situatie','Signalen','Overzicht']:['Locatie','Diensten','Planning','Overzicht'];
 ---
 <section id="voorbereiden" class="wizard" data-wizard data-mode={mode} aria-label={isScan?'Voorbereiding pre-scan':'Offerte voorbereiden'}>
-<noscript><p>Voor de interactieve voorbereiding is JavaScript nodig. <a href={destination}>Ga direct naar het officiële formulier.</a></p></noscript>
+<noscript><p>Mail uw aanvraag rechtstreeks naar <a href="mailto:info@jpoortvliet.nl">info@jpoortvliet.nl</a>. Vermeld uw naam, locatie en onderhoudsvraag.</p></noscript>
 <div data-interactive hidden>
-<p class="eyebrow accent">{isScan?'VOORBEREIDENDE INVENTARISATIE':'UW AANVRAAG VOORBEREIDEN'}</p>
+<p class="eyebrow accent">{isScan?'SCHOONMAAKPROCES':'OFFERTE AANVRAGEN'}</p>
 <ol class="wizard-progress">{labels.map((label,i)=><li data-indicator={i}><span>{i+1}</span><b>{label}</b></li>)}</ol>
 <form data-wizard-form novalidate autocomplete="off">
 <fieldset data-step><legend tabindex="-1">Vertel ons over uw locatie</legend>
-<label>Type locatie<select name="Locatietype" required><option value="">Maak een keuze</option>{['Kantoor','VvE / wooncomplex','Retail','Onderwijs','Logistiek','Productie','Cleanroom','Datacenter','Overig'].map(x=><option>{x}</option>)}</select></label>
+<label>Type locatie<select name="Locatietype" required><option value="">Maak een keuze</option>{(isScan?['Kantoor','VvE / wooncomplex','Laboratorium','High-care / cleanroom','School / KDV','Overige']:['Kantoor','VvE / wooncomplex','Retail','Onderwijs','Logistiek','Productie','Cleanroom','Datacenter','Overig']).map(x=><option>{x}</option>)}</select></label>
 <div class="field-grid"><label>Regio / plaats<input name="Regio" autocomplete="off" placeholder="Bijv. Amsterdam"/></label><label>Oppervlakte (m²)<input name="Oppervlakte (m²)" type="number" min="1" step="1" placeholder="Bijv. 1200"/></label></div>
 {isScan&&<label>Aantal gebruikers / bewoners<input name="Gebruikers" type="number" min="1" step="1"/></label>}
 </fieldset>
 <fieldset data-step hidden><legend tabindex="-1">{isScan?'Hoe is de schoonmaak georganiseerd?':'Welke diensten heeft u nodig?'}</legend>
-{isScan?<><label>Uitvoering<select name="Uitvoering"><option>Uitbesteed</option><option>Eigen medewerkers</option><option>Combinatie</option><option>Onbekend</option></select></label><label>Huidige frequentie<select name="Frequentie">{['Onbekend','Dagelijks','Meerdere keren per week','Wekelijks','Periodiek','Anders'].map(x=><option>{x}</option>)}</select></label><label>Klachten<select name="Klachten"><option>Onbekend</option><option>Ja</option><option>Nee</option><option>Soms</option></select></label><label>Belangrijkste aandachtspunt<select name="Aandachtspunt"><option>Kwaliteit</option><option>Planning</option><option>Communicatie</option><option>Procesborging</option><option>Anders</option></select></label></>:<div class="choice-grid">{detailServices.filter(s=>s.slug!=='cleanrooms-en-datacenters').map(s=><label class="choice"><input type="checkbox" name="Dienst" value={s.title} data-slug={s.slug}/><span>{s.title}</span></label>)}</div>}
+{isScan?<><label>Uitvoering<select name="Uitvoering"><option>Uitbesteed</option><option>Intern</option><option>Combinatie</option><option>Onbekend</option></select></label><label>Huidige frequentie<select name="Frequentie">{['Onbekend','1x per week','2x per week','3x per week','Dagelijks'].map(x=><option>{x}</option>)}</select></label><label>Klachten<select name="Klachten"><option>Onbekend</option><option>Ja</option><option>Nee</option><option>Soms</option></select></label><label>Belangrijkste aandachtspunt<select name="Aandachtspunt"><option>Kwaliteit</option><option>Planning</option><option>Communicatie</option><option>Procesborging</option><option>Controle</option><option>Compliance</option><option>Anders</option></select></label></>:<div class="choice-grid">{detailServices.filter(s=>s.slug!=='cleanrooms-en-datacenters').map(s=><label class="choice"><input type="checkbox" name="Dienst" value={s.title} data-slug={s.slug}/><span>{s.title}</span></label>)}</div>}
 </fieldset>
 <fieldset data-step hidden><legend tabindex="-1">{isScan?'Welke signalen herkent u?':'Wat is uw gewenste planning?'}</legend>
 {isScan?<div class="choice-grid">{signals.map(s=><label class="choice"><input type="checkbox" name="Signaal" value={s}/><span>{s}</span></label>)}</div>:<><label>Frequentie<select name="Frequentie">{['In overleg','Eenmalig','Dagelijks','Wekelijks','Maandelijks','Periodiek'].map(x=><option>{x}</option>)}</select></label><label>Gewenste start<select name="Start">{['In overleg','Zo spoedig mogelijk','Binnen een maand','Later'].map(x=><option>{x}</option>)}</select></label><label>Toelichting (optioneel; geen persoonsgegevens)<textarea name="Toelichting" rows="4" maxlength="800"></textarea></label></>}
 </fieldset>
 <fieldset data-step hidden><legend tabindex="-1">Uw samenvatting</legend><div class="wizard-result" data-result aria-live="polite"></div>
-{isScan&&<p>Dit is een voorbereidende inventarisatie, geen officiële risicoscore of audit. Gebruik de officiële pre-scan voor de gevalideerde beoordeling en vervolgafspraak.</p>}
-<p>Uw antwoorden blijven in deze pagina. Ze worden niet automatisch verstuurd of opgeslagen. Neem uw samenvatting zelf mee naar het officiële formulier.</p>
-<div class="wizard-buttons"><button type="button" class="btn outline" data-copy>Kopieer samenvatting</button><button type="button" class="btn outline" data-download>Download tekst</button><a class="btn red" href={destination}>{isScan?'Open officiële pre-scan':'Open officiële offerteaanvraag'} →</a></div>
+<div class="wizard-buttons"><button type="button" class="btn outline" data-copy>Kopieer samenvatting</button><button type="button" class="btn outline" data-download>Download tekst</button></div>
+<h2>{isScan?'Vervolgafspraak aanvragen':'Uw offerte aanvragen'}</h2>
+<p>Uw antwoorden staan al klaar. Vul uw contactgegevens in en verstuur de aanvraag vanuit uw mailprogramma.</p>
+<div class="field-grid">
+<label>Naam<input name="Naam" autocomplete="name" maxlength="100" required/></label>
+<label>E-mailadres<input name="E-mailadres" type="email" autocomplete="email" maxlength="254" required/></label>
+</div>
 </fieldset>
+<a data-mail-retry hidden>Open het ingevulde bericht opnieuw</a>
 <p class="wizard-message" data-message role="status"></p><div class="wizard-nav"><button type="button" class="btn outline" data-prev hidden>← Vorige</button><button type="submit" class="btn red" data-next>Volgende →</button></div>
 </form>
 </div></section>
 <script>
+import {scanResult} from "../scripts/scan-result";
 document.querySelectorAll<HTMLElement>('[data-wizard]').forEach(root=>{
 const panel=root.querySelector<HTMLElement>('[data-interactive]')!,form=root.querySelector<HTMLFormElement>('form')!,steps=[...form.querySelectorAll<HTMLFieldSetElement>('[data-step]')],prev=root.querySelector<HTMLButtonElement>('[data-prev]')!,next=root.querySelector<HTMLButtonElement>('[data-next]')!,msg=root.querySelector<HTMLElement>('[data-message]')!,result=root.querySelector<HTMLElement>('[data-result]')!;
 let step=0,summary='';
 const chosen=new URLSearchParams(location.search).get('dienst');if(root.dataset.mode==='quote'&&chosen){const selected=chosen==='cleanrooms-en-datacenters'?['cleanrooms','datacenters']:[chosen];form.querySelectorAll<HTMLInputElement>('input[name="Dienst"]').forEach(input=>{input.checked=selected.includes(input.dataset.slug||'');});}
-function show(focus=false){steps.forEach((s,i)=>s.hidden=i!==step);root.querySelectorAll<HTMLElement>('[data-indicator]').forEach((el,i)=>{if(i===step)el.setAttribute('aria-current','step');else el.removeAttribute('aria-current');el.classList.toggle('complete',i<step)});prev.hidden=step===0;next.hidden=step===steps.length-1;msg.textContent='';if(focus)steps[step].querySelector('legend')?.focus();}
-function summarize(){const values=new FormData(form);const grouped=new Map<string,string[]>();for(const [k,v] of values){if(typeof v==='string'&&v.trim())grouped.set(k,[...(grouped.get(k)||[]),v.trim()]);}if(root.dataset.mode==='scan'&&!grouped.has('Signaal'))grouped.set('Signaal',['Geen geselecteerd']);result.replaceChildren();const dl=document.createElement('dl');for(const [k,v] of grouped){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=k;dd.textContent=v.join(', ');dl.append(dt,dd);}result.append(dl);summary=(root.dataset.mode==='scan'?'Voorbereiding pre-scan':'Voorbereiding offerte')+' — Poortvliet\n'+[...grouped].map(([k,v])=>k+': '+v.join(', ')).join('\n');}
-form.addEventListener('submit',e=>{e.preventDefault();if(step>=steps.length-1)return;const fields=[...steps[step].querySelectorAll<HTMLInputElement|HTMLSelectElement|HTMLTextAreaElement>('input,select,textarea')];if(fields.some(f=>!f.reportValidity()))return;if(step===1&&root.dataset.mode==='quote'&&!form.querySelector('input[name="Dienst"]:checked')){msg.textContent='Selecteer ten minste één dienst.';steps[step].querySelector('input')?.focus();return;}step++;if(step===steps.length-1)summarize();show(true);});
+const retry=root.querySelector<HTMLAnchorElement>("[data-mail-retry]")!;
+function resetDraft(){retry.hidden=true;retry.removeAttribute("href");msg.textContent="";}
+form.addEventListener("input",resetDraft);
+function show(focus=false){resetDraft();steps.forEach((s,i)=>s.hidden=i!==step);root.querySelectorAll<HTMLElement>('[data-indicator]').forEach((el,i)=>{if(i===step)el.setAttribute('aria-current','step');else el.removeAttribute('aria-current');el.classList.toggle('complete',i<step)});prev.hidden=step===0;next.textContent=step===steps.length-1?'Open ingevulde e-mail':'Volgende →';msg.textContent='';if(focus)steps[step].querySelector('legend')?.focus();}
+function summarize(){const values=new FormData(form);const grouped=new Map<string,string[]>();for(const [k,v] of values){if(k!=='Naam'&&k!=='E-mailadres'&&typeof v==='string'&&v.trim())grouped.set(k,[...(grouped.get(k)||[]),v.trim()]);}if(root.dataset.mode==='scan'&&!grouped.has('Signaal'))grouped.set('Signaal',['Geen geselecteerd']);if(root.dataset.mode==='scan'){const outcome=scanResult(values);grouped.set('Risicoscore',[outcome.score+'/35']);grouped.set('Risicoprofiel',[outcome.level]);grouped.set('Duiding',[outcome.summary]);grouped.set('Verbeterpunten',outcome.advice);}result.replaceChildren();const dl=document.createElement('dl');for(const [k,v] of grouped){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=k;dd.textContent=v.join(', ');dl.append(dt,dd);}result.append(dl);summary=(root.dataset.mode==='scan'?'Vervolgafspraak na pre-scan':'Offerteaanvraag')+' — Poortvliet\n'+[...grouped].map(([k,v])=>k+': '+v.join(', ')).join('\n');}
+form.addEventListener('submit',e=>{e.preventDefault();const fields=[...steps[step].querySelectorAll<HTMLInputElement|HTMLSelectElement|HTMLTextAreaElement>('input,select,textarea')];if(fields.some(f=>!f.reportValidity()))return;if(step===steps.length-1){
+ const name=form.elements.namedItem('Naam') as HTMLInputElement;
+ if(!name.value.trim()){msg.textContent='Vul uw naam in.';name.focus();return;}
+ const email=form.elements.namedItem('E-mailadres') as HTMLInputElement;
+ const subject=root.dataset.mode==='scan'?'Vervolgafspraak na pre-scan':'Offerteaanvraag';
+ const body=summary+'\n\nNaam: '+name.value.trim()+'\nE-mailadres: '+email.value.trim();
+ const url='mailto:info@jpoortvliet.nl?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body.replaceAll('\n','\r\n'));
+ retry.href=url;
+ retry.hidden=false;
+ retry.click();
+ msg.textContent='Verstuur de e-mail in uw mailprogramma. Opent er geen bericht? Kopieer de samenvatting en mail deze naar info@jpoortvliet.nl.';
+ return;
+}if(step===1&&root.dataset.mode==='quote'&&!form.querySelector('input[name="Dienst"]:checked')){msg.textContent='Selecteer ten minste één dienst.';steps[step].querySelector('input')?.focus();return;}step++;if(step===steps.length-1)summarize();show(true);});
 prev.addEventListener('click',()=>{if(step>0)step--;show(true);});
 root.querySelector('[data-copy]')?.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(summary);msg.textContent='Samenvatting gekopieerd.';}catch{msg.textContent='Kopiëren is niet beschikbaar. Gebruik Download tekst.';}});
 root.querySelector('[data-download]')?.addEventListener('click',()=>{const url=URL.createObjectURL(new Blob([summary],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='poortvliet-aanvraag.txt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);});show();panel.hidden=false;
