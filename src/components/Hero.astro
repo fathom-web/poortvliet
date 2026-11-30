@@ -4,14 +4,14 @@ const slides=[{src:photos.hero,alt:'Glazenwasser reinigt ramen aan een bakstenen
 ---
 <section class="work-cover" id="top" aria-labelledby="cover-title">
   <div class="cover-heading">
-    <p class="imprint">J. Poortvliet BV <span>Amsterdam</span></p>
+    <p class="imprint">J. Poortvliet BV <span>Amsterdam · 1942</span></p>
     <h1 id="cover-title">Glas <i>&amp;</i><br/>gebouw<span>.</span></h1>
-    <div class="cover-note"><p>Schoonmaak, glasbewassing en onderhoud. Vanuit Amsterdam, sinds 1942.</p>
+    <div class="cover-note"><p>Schoonmaak, glasbewassing, gebouwonderhoud en specialistische reiniging voor bedrijven en beheerders.</p>
     <a class="editorial-link" href="#diensten">Onze diensten <span class="arrow-icon" aria-hidden="true"></span></a></div>
   </div>
   <figure class="cover-figure">
     <div class="hero-picture"><img src={slides[0].src} srcset={photos.hero.replace('hero.webp','hero-640.webp')+' 640w, '+photos.hero.replace('hero.webp','hero-800.webp')+' 800w, '+photos.hero+' 1200w'} sizes="(max-width:650px) 100vw, 65vw" alt={slides[0].alt} width="1200" height="800" fetchpriority="high"/></div>
-    <figcaption><span>Werk op locatie</span><div class="hero-controls" hidden aria-label="Kies bedrijfsfoto">{slides.map((s,i)=><button type="button" class="photo-dot" data-src={s.src} data-alt={s.alt} data-label={s.label} aria-label={'Foto '+(i+1)+': '+s.label} aria-pressed={i===0}><span aria-hidden="true"></span></button>)}<span class="photo-label" aria-live="polite">{slides[0].label}</span></div></figcaption>
+    <figcaption><span>Werk op locatie</span><div class="hero-controls" role="group" hidden aria-label="Kies bedrijfsfoto">{slides.map((s,i)=><button type="button" class="photo-dot" data-src={s.src} data-alt={s.alt} data-label={s.label} aria-label={'Foto '+(i+1)+': '+s.label} aria-pressed={i===0}><span aria-hidden="true"></span></button>)}<button type="button" class="rotation" aria-label="Fotoreeks pauzeren" title="Fotoreeks pauzeren"><span aria-hidden="true">Ⅱ</span></button><span class="photo-label" aria-live="polite">{slides[0].label}</span></div></figcaption>
   </figure>
 </section>
 <script>
@@ -21,33 +21,42 @@ const picture=image?.parentElement;
 if(controls&&image){
  const buttons=[...controls.querySelectorAll<HTMLButtonElement>('[data-src]')],label=controls.querySelector<HTMLElement>('.photo-label')!,reduced=matchMedia('(prefers-reduced-motion: reduce)');
  let request=0,current=0,timer:number|undefined;
- let manual=false;
+ const rotation=controls.querySelector<HTMLButtonElement>('.rotation')!;
+ let manual=reduced.matches;
+ function showState(){
+   const action=manual?'Fotoreeks hervatten':'Fotoreeks pauzeren';
+   rotation.setAttribute('aria-label',action);
+   rotation.title=action;
+   rotation.firstElementChild!.textContent=manual?'▶':'Ⅱ';
+ }
  function stop(){
    manual=true;
+   showState();
    request++;
    window.clearTimeout(timer);
    label.setAttribute('aria-live','polite');
  }
  function schedule(){
    window.clearTimeout(timer);
-   if(manual || reduced.matches || document.hidden)return;
+   if(manual || document.hidden)return;
    label.setAttribute('aria-live','off');
    timer=window.setTimeout(()=>choose((current+1)%buttons.length,true),8500);
  }
  function choose(i:number,auto=false){const b=buttons[i],src=b.dataset.src;if(!src)return;if(!auto)stop();const id=++request;if(i===current){schedule();return;}const preload=new Image();preload.onload=()=>{if(id!==request)return;const old=image.cloneNode(true) as HTMLImageElement;old.removeAttribute('fetchpriority');old.alt='';old.setAttribute('aria-hidden','true');old.classList.add('hero-outgoing');const picture=image.parentElement;if(!reduced.matches&&picture&&typeof old.animate==='function'){picture.querySelectorAll('.hero-outgoing').forEach(el=>el.remove());picture.append(old);const fade=old.animate([{opacity:1},{opacity:0}],{duration:480,easing:'cubic-bezier(.22,.61,.36,1)',fill:'forwards'});fade.finished.then(()=>old.remove(),()=>old.remove());}image.removeAttribute('srcset');image.src=src;if(!reduced.matches&&typeof image.animate==='function'){image.animate([{scale:'1.045'},{scale:'1'}],{duration:640,easing:'cubic-bezier(.2,.7,.2,1)'});}image.alt=b.dataset.alt||'';image.width=preload.naturalWidth;image.height=preload.naturalHeight;current=i;buttons.forEach((x,j)=>x.setAttribute('aria-pressed',String(i===j)));label.textContent=b.dataset.label||'';if(!reduced.matches)label.animate([{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0)'}],{duration:320});schedule();};preload.onerror=()=>{if(id===request){stop();label.textContent='Foto niet beschikbaar.';}};preload.src=src;}
  buttons.forEach((b,i)=>b.addEventListener('click',()=>choose(i)));
- controls.addEventListener('focusin',stop);
+ buttons.forEach(button=>button.addEventListener('focus',stop));
+ rotation.addEventListener('click',()=>{if(!manual){stop();return} manual=false;showState();schedule()});
  function resetClock(){
    request++;
    window.clearTimeout(timer);
    schedule();
  }
  document.addEventListener('visibilitychange',resetClock);
- reduced.addEventListener('change',resetClock);
+ reduced.addEventListener('change',()=>{if(reduced.matches)stop();else resetClock()});
  let touchStart:{x:number,y:number}|null=null;
  picture?.addEventListener('touchstart',e=>{if(e.touches.length===1)touchStart={x:e.touches[0].clientX,y:e.touches[0].clientY};else touchStart=null;},{passive:true});
  picture?.addEventListener('touchend',e=>{if(!touchStart||!e.changedTouches.length)return;const dx=e.changedTouches[0].clientX-touchStart.x,dy=e.changedTouches[0].clientY-touchStart.y;touchStart=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.5)choose((current+(dx<0?1:buttons.length-1))%buttons.length);},{passive:true});
  picture?.addEventListener('touchcancel',()=>{touchStart=null;},{passive:true});
- controls.hidden=false;schedule();
+ controls.hidden=false;showState();schedule();
 }
 </script>

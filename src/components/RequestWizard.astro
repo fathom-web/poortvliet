@@ -5,9 +5,9 @@ const {mode='quote'}=Astro.props;
 const isScan=mode==='scan';
 const destination=isScan?scan:origin+'/prijsopgave/';
 const signals=['Onduidelijke werkinstructies','Geen opleverchecks','Terugkerende klachten of herstelwerk','Vervuiling op lastig bereikbare plekken','Geen geplande kwaliteitscontrole','Wisselende uitvoering','Weinig rapportage','Risico’s rond veiligheid, contaminatie of compliance'];
-const labels=isScan?['Locatie','Situatie','Signalen','Samenvatting']:['Locatie','Diensten','Planning','Samenvatting'];
+const labels=isScan?['Locatie','Situatie','Signalen','Overzicht']:['Locatie','Diensten','Planning','Overzicht'];
 ---
-<section class="wizard" data-wizard data-mode={mode} aria-label={isScan?'Voorbereiding pre-scan':'Offerte voorbereiden'}>
+<section id="voorbereiden" class="wizard" data-wizard data-mode={mode} aria-label={isScan?'Voorbereiding pre-scan':'Offerte voorbereiden'}>
 <noscript><p>Voor de interactieve voorbereiding is JavaScript nodig. <a href={destination}>Ga direct naar het officiële formulier.</a></p></noscript>
 <div data-interactive hidden>
 <p class="eyebrow accent">{isScan?'VOORBEREIDENDE INVENTARISATIE':'UW AANVRAAG VOORBEREIDEN'}</p>
@@ -36,7 +36,7 @@ const labels=isScan?['Locatie','Situatie','Signalen','Samenvatting']:['Locatie',
 document.querySelectorAll<HTMLElement>('[data-wizard]').forEach(root=>{
 const panel=root.querySelector<HTMLElement>('[data-interactive]')!,form=root.querySelector<HTMLFormElement>('form')!,steps=[...form.querySelectorAll<HTMLFieldSetElement>('[data-step]')],prev=root.querySelector<HTMLButtonElement>('[data-prev]')!,next=root.querySelector<HTMLButtonElement>('[data-next]')!,msg=root.querySelector<HTMLElement>('[data-message]')!,result=root.querySelector<HTMLElement>('[data-result]')!;
 let step=0,summary='';
-const chosen=new URLSearchParams(location.search).get('dienst');if(root.dataset.mode==='quote'&&chosen){form.querySelectorAll<HTMLInputElement>('input[name="Dienst"]').forEach(input=>{if(input.dataset.slug===chosen)input.checked=true;});}
+const chosen=new URLSearchParams(location.search).get('dienst');if(root.dataset.mode==='quote'&&chosen){const selected=chosen==='cleanrooms-en-datacenters'?['cleanrooms','datacenters']:[chosen];form.querySelectorAll<HTMLInputElement>('input[name="Dienst"]').forEach(input=>{input.checked=selected.includes(input.dataset.slug||'');});}
 function show(focus=false){steps.forEach((s,i)=>s.hidden=i!==step);root.querySelectorAll<HTMLElement>('[data-indicator]').forEach((el,i)=>{if(i===step)el.setAttribute('aria-current','step');else el.removeAttribute('aria-current');el.classList.toggle('complete',i<step)});prev.hidden=step===0;next.hidden=step===steps.length-1;msg.textContent='';if(focus)steps[step].querySelector('legend')?.focus();}
 function summarize(){const values=new FormData(form);const grouped=new Map<string,string[]>();for(const [k,v] of values){if(typeof v==='string'&&v.trim())grouped.set(k,[...(grouped.get(k)||[]),v.trim()]);}if(root.dataset.mode==='scan'&&!grouped.has('Signaal'))grouped.set('Signaal',['Geen geselecteerd']);result.replaceChildren();const dl=document.createElement('dl');for(const [k,v] of grouped){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=k;dd.textContent=v.join(', ');dl.append(dt,dd);}result.append(dl);summary=(root.dataset.mode==='scan'?'Voorbereiding pre-scan':'Voorbereiding offerte')+' — Poortvliet\n'+[...grouped].map(([k,v])=>k+': '+v.join(', ')).join('\n');}
 form.addEventListener('submit',e=>{e.preventDefault();if(step>=steps.length-1)return;const fields=[...steps[step].querySelectorAll<HTMLInputElement|HTMLSelectElement|HTMLTextAreaElement>('input,select,textarea')];if(fields.some(f=>!f.reportValidity()))return;if(step===1&&root.dataset.mode==='quote'&&!form.querySelector('input[name="Dienst"]:checked')){msg.textContent='Selecteer ten minste één dienst.';steps[step].querySelector('input')?.focus();return;}step++;if(step===steps.length-1)summarize();show(true);});

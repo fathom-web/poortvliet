@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Building from '../components/Building.astro';
 import Hero from '../components/Hero.astro';
 import {base,detailServices} from '../data/details';
-import {photos,sectors} from '../data/company';
+import {sectors} from '../data/company';
 const categories = [
   {group:'Schoonmaak', title:'Schoonmaak & glas'},
   {group:'Onderhoud', title:'Gebouwonderhoud'},
@@ -50,6 +50,5 @@ const categories = [
   </div>
 </section>
 <section class="wrap sector-v3" id="sectoren"><div class="section-rule"><h2>Voor wie we werken</h2></div><div class="sector-list">{sectors.map(s=><a href={'#groep-'+s[2].toLowerCase()}><strong>{s[0]}</strong><span>{s[1]}</span><span class="arrow-icon" aria-hidden="true"></span></a>)}</div></section>
-<section class="wrap people-v3"><img src={photos.team} alt="Portret uit de bedrijfsfotografie van Poortvliet" width="1000" height="667" loading="lazy" decoding="async"/><div><p class="kicker">Persoonlijk contact</p><h2>Poortvliet in Duivendrecht</h2><p>Het bedrijf werkt vanuit de Kloosterstraat in Duivendrecht. Hier kunt u terecht voor een kennismaking of om onderhoud op uw locatie te bespreken.</p><a class="editorial-link" href={base+'contact/'}>Neem contact op <span class="arrow-icon" aria-hidden="true"></span></a> <a class="about-link" href={base+'over-ons/'}>Over Poortvliet</a></div></section>
-<section class="consult-v3" id="contact"><div class="wrap consult-grid"><div><p class="kicker">Advies en inspectie</p><h2>Hoe staat uw schoonmaakproces ervoor?</h2><p>Een inspectie of onderhoudsvoorstel begint met een goed gesprek.</p></div><div class="consult-actions"><a href={base+'pre-scan/'}>Gratis pre-scan <span class="arrow-icon" aria-hidden="true"></span></a><a href={base+'offerte/'}>Prijsopgave aanvragen <span class="arrow-icon" aria-hidden="true"></span></a><a href={base+'faq/'}>Veelgestelde vragen <span class="arrow-icon" aria-hidden="true"></span></a></div></div></section>
+<section class="wrap contact-desk" id="contact"><div><p class="kicker">Rechtstreeks contact</p><h2>Bespreek uw gebouw met Brian Jungblut</h2><p>Brian nam Poortvliet in 2014 over en is gespecialiseerd in ventilatiereiniging. Bel hem over het onderhoud van uw pand of om een rondgang af te spreken.</p></div><div class="desk-links"><a href="tel:+31620748423">Bel Brian · 06 207 484 23</a><a href="mailto:info@jpoortvliet.nl">info@jpoortvliet.nl</a><a href={base+'offerte/'}>Prijsopgave en voorbereiding →</a><a href={base+'pre-scan/'}>Gratis pre-scan →</a></div></section>
 </BaseLayout>

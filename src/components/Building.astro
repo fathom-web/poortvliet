@@ -1,35 +1,44 @@
 ---
 import {base} from '../data/details';
-const rooms = [
-  {title:'Glasbewassing',slug:'glasbewassing',zone:'M24 39H86V134H24Z',line:'M55 65H128L151 38H219',y:38},
-  {title:'Schoonmaak',slug:'schoonmaak',zone:'M100 91H182V143H100Z',line:'M142 101H169L187 103H219',y:103},
-  {title:'Vloeronderhoud',slug:'vloeronderhoud',zone:'M17 145H189V168H17Z',line:'M83 154H171L187 170H219',y:170}
+const parts = [
+  {name:'Ventilatiereiniging',slug:'ventilatiereiniging',zone:'M47 33H149V65H47Z',x:90,y:46,label:30},
+  {name:'Gevelreiniging',slug:'gevel-en-hogedrukreiniging',zone:'M15 74H39V178H15Z',x:26,y:85,label:89},
+  {name:'Glasbewassing',slug:'glasbewassing',zone:'M43 81H91V159H43Z',x:69,y:119,label:148},
+  {name:'Schoonmaak',slug:'schoonmaak',zone:'M97 114H178V175H97Z',x:138,y:144,label:207},
+  {name:'Cleanrooms',slug:'cleanrooms',zone:'M28 194H178V247H28Z',x:75,y:225,label:266},
+  {name:'Datacenters',slug:'datacenters',zone:'M43 267H147V317H43Z',x:101,y:295,label:325},
+  {name:'Vloeronderhoud',slug:'vloeronderhoud',zone:'M18 322H185V344H18Z',x:125,y:331,label:384}
 ];
 ---
-<svg class="work-section plate" viewBox="0 0 375 200" role="group" aria-label="Doorsnede van een werkruimte. Kies een bouwdeel of dienst.">
+<svg class="work-section plate" viewBox="0 0 375 414" role="group" aria-label="Gebouwdoorsnede met zeven diensten, van ventilatie op het dak tot vloeronderhoud">
   <defs><pattern id="cut-hatch" patternUnits="userSpaceOnUse" width="5" height="5"><path d="M0 5 5 0" stroke="#746f60" stroke-width=".8"/></pattern></defs>
   <g stroke="currentColor" fill="none" stroke-width="1.3">
-    <path d="M14 165V25H192V164H186V31H20V165ZM9 165H198V173H9Z" fill="url(#cut-hatch)"/>
-    <path d="M29 42H81V129H29ZM33 46H77V125H33ZM55 46V125M33 84H77M25 133H86"/>
-    <path d="M105 97H161V102H105ZM110 102V145M156 102V145M164 80H170V119H185V124H164ZM168 124V145M182 124V145M20 146H186M20 151H186M20 160H186"/>
-    <path d="M25 15H180M25 11V19M180 11V19M22 183H186M22 179V187M186 179V187" opacity=".4"/>
+    <path fill="url(#cut-hatch)" d="M14 339V67H190V339H183V74H21V339ZM9 340H197V349H9ZM21 178H183V185H21ZM21 249H183V256H21Z"/>
+    <path d="M44 65V31H113V64M50 38H79V56H50ZM54 42H75M54 47H75M54 52H75M113 40H147V65M114 46H140V65"/>
+    <circle cx="96" cy="47" r="9"/><path d="M90 41 102 53M90 53 102 41"/>
+    <path d="M25 80V170M30 80V170M36 80V170M44 82H90V157H44ZM48 86H86V153H48ZM67 86V153M48 119H86"/>
+    <path d="M103 128H153V132H103ZM107 132V170M149 132V170M162 116H167V144H180V149H162ZM166 149V170M177 149V170"/>
+    <path d="M29 193H128V245H29ZM33 197H64V241H33ZM34 217H64M75 197H122V219H75ZM137 201H177V206H137ZM142 206V245M172 206V245"/>
+    {[45,82,119].map(x=><g transform={'translate('+x+' 267)'}><rect width="26" height="50"/>{[6,13,20,27,34,41].map(y=><path d={'M4 '+y+'h18'}/>)}</g>)}
+    <path d="M21 321H183M21 327H183M21 333H183M10 359H194M14 355V363M190 355V363" opacity=".65"/>
   </g>
-  {rooms.map(room=><a href={base+'diensten/'+room.slug+'/'} aria-label={room.title}>
-    <path class="plate-zone" d={room.zone}/>
-    <path class="leader" d={room.line} pathLength="1"/>
-    <rect x="213" y={room.y-29} width="162" height="58" fill="transparent"/>
-    <text x="224" y={room.y+5}>{room.title}</text>
+  {parts.map(p=><a href={base+'diensten/'+p.slug+'/'} aria-label={p.name}>
+    <path class="plate-zone" d={p.zone}/>
+    <path class="leader" d={'M'+p.x+' '+p.y+' H175 L202 '+p.label+' H215'} pathLength="1"/>
+    <circle cx={p.x} cy={p.y} r="2.3" pointer-events="none"/>
+    <rect x="215" y={p.label-29} width="160" height="58" fill="transparent"/>
+    <text x="220" y={p.label+5}>{p.name}</text>
   </a>)}
 </svg>
 <style>
-.plate{display:block;width:100%;max-width:720px;padding:4px}
+.plate{display:block;width:100%;max-width:580px;padding:4px}
 .plate-zone{fill:#a31526;fill-opacity:.07;stroke:transparent}
-.leader{fill:none;stroke:currentColor;stroke-width:1.3;pointer-events:none}
-.plate a:is(:hover,:focus-visible,:active) .plate-zone{fill-opacity:.29;stroke:currentColor}
+.leader{fill:none;stroke:currentColor;stroke-width:1;pointer-events:none}
+.plate a:is(:hover,:focus-visible,:active) .plate-zone{fill-opacity:.3;stroke:currentColor}
 .plate a:is(:hover,:focus-visible) text{text-decoration:underline}
 @media(prefers-reduced-motion:no-preference){
-  .plate-zone{transition:fill-opacity .22s}
-  .plate a:is(:hover,:focus-visible) .leader{stroke-dasharray:1;animation:trace .32s ease-out}
+.plate-zone{transition:fill-opacity .22s}
+.plate a:is(:hover,:focus-visible) .leader{stroke-dasharray:1;animation:trace .32s ease-out}
 }
 @keyframes trace{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 </style>

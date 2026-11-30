@@ -1,4 +1,4 @@
-# Poortvliet 4.1 — Signature Edition
+# Poortvliet 4.2 — Business & Authenticity Edition
 
 Onafhankelijk ontwerpconcept op basis van https://jpoortvliet.nl/. Geen officiële website. De huidige productieomgeving wordt niet aangepast.
 
@@ -21,3 +21,5 @@ GitHub Actions bouwt en valideert de preview voor deployment. In Settings > Page
 - docs/CODEX-GRAND-FINALE.md: eindopdracht voor Codex.
 
 De ontwerpvergelijking, browsertests, Lighthouse-metingen en URL-mapping staan in [de oplevering van versie 4.1](docs/signature/README.md).
+
+De [oplevering van versie 4.2](docs/business/README.md) bevat de zakelijke ontwerpcontrole, de contentmatrix, de metingen en de voorbereiding van een mogelijke productiemigratie.
