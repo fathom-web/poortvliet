@@ -134,3 +134,17 @@ body,.site-header{background:var(--paper)}
 @media(max-width:650px){.archive-sheet .wrap{grid-template-columns:1fr;gap:20px}.archive-date{width:fit-content}}
 @media(max-width:370px){.index-heading.section-rule h2{font-size:2.8rem}}
 #expertise,#home{scroll-margin-top:90px}
+.cover-figure .rotation{display:grid;place-items:center;width:44px;min-height:44px;background:transparent;color:white;border:0;font-size:1rem}
+.work-spec{margin:24px 0}
+.work-spec div{display:grid;grid-template-columns:minmax(7em,1fr) 2fr;gap:1em;padding:14px 0;border-top:1px solid var(--border)}
+.work-spec dt{font-weight:bold}.work-spec dd{margin:0}
+.contact-desk{display:grid;grid-template-columns:1.3fr 1fr;gap:8%;border-top:2px solid var(--red);padding-block:clamp(32px,5vw,70px)}
+.contact-desk h2{font:400 clamp(2rem,4vw,4rem)/1.04 Georgia,serif}
+.contact-desk p{max-width:48ch}
+.desk-links{display:grid;align-content:center}
+.desk-links a{padding:13px 0;border-bottom:1px solid var(--border)}
+.desk-links a:first-child{color:var(--red);font-weight:bold}
+.route-choice{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:20px}
+#voorbereiden{scroll-margin-top:96px}
+@media(max-width:650px){.contact-desk{grid-template-columns:1fr;gap:8px}.work-spec div{grid-template-columns:1fr;gap:4px}}
+@media(max-width:800px){html:not(.js) .site-header{position:relative}}
